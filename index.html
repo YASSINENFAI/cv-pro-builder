@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@400;500;700&family=Lora:wght@400;500;600&family=Open+Sans:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@400;500;700&family=Lora:wght@400;500;600&family=Open+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Icons -->
@@ -41,6 +41,12 @@
                         <i data-lucide="globe"></i>
                         <span id="current-lang" data-i18n="nav.lang">العربية</span>
                     </button>
+                    <div class="theme-selector" title="اختر اللون">
+                        <span class="theme-dot blue active" onclick="app.setColorTheme('blue')" title="أزرق"></span>
+                        <span class="theme-dot emerald" onclick="app.setColorTheme('emerald')" title="أخضر"></span>
+                        <span class="theme-dot purple" onclick="app.setColorTheme('purple')" title="بنفسجي"></span>
+                        <span class="theme-dot rose" onclick="app.setColorTheme('rose')" title="وردي"></span>
+                    </div>
                     <button class="btn btn-ghost theme-toggle" id="theme-toggle" onclick="app.toggleTheme()"
                         title="تغيير الوضع">
                         <i data-lucide="moon" id="theme-icon-moon"></i>

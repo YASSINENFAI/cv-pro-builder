@@ -3,7 +3,18 @@ const translations = {
         nav: {
             home: "Home",
             create: "Create CV",
-            lang: "English"
+            lang: "العربية"
+        },
+        tips: {
+            fullName: "Enter your full legal name as it appears on official documents.",
+            jobTitle: "Use a professional title that matches the job you're applying for.",
+            email: "Use a professional email address, avoid nicknames.",
+            phone: "Include country code for international applications.",
+            photo: "Use a professional headshot with a neutral background.",
+            summary: "Write 2-3 sentences highlighting your key achievements and career goals.",
+            experience: "Start with your most recent job. Use action verbs like 'Led', 'Developed', 'Achieved'.",
+            education: "List your highest degree first. Include relevant certifications.",
+            skills: "Include both technical and soft skills. Match keywords from job descriptions."
         },
         hero: {
             title: "Build a Professional CV in Minutes",
@@ -84,6 +95,17 @@ const translations = {
             dashboard: "ملفاتي",
             lang: "English"
         },
+        tips: {
+            fullName: "أدخل اسمك الكامل كما يظهر في الوثائق الرسمية.",
+            jobTitle: "استخدم مسمى وظيفي احترافي يتناسب مع الوظيفة المستهدفة.",
+            email: "استخدم بريد إلكتروني رسمي، تجنب الألقاب غير الرسمية.",
+            phone: "أضف مفتاح الدولة للتقديم على وظائف دولية.",
+            photo: "استخدم صورة شخصية احترافية بخلفية محايدة.",
+            summary: "اكتب 2-3 جمل تبرز أهم إنجازاتك وأهدافك المهنية.",
+            experience: "ابدأ بأحدث وظيفة. استخدم أفعال قوية مثل 'قُدت'، 'طورت'، 'حققت'.",
+            education: "ضع أعلى شهادة أولاً. أضف الشهادات المهنية ذات الصلة.",
+            skills: "أضف المهارات التقنية والشخصية. طابق الكلمات المفتاحية من إعلانات الوظائف."
+        },
         hero: {
             title: "اصنع سيرة ذاتية احترافية تفتح لك أبواب المستقبل",
             subtitle: "صمم سيرة ذاتية بمواصفات عالمية في دقائق معدودة. قوالب، نصوص جاهزة، وتنسيق تلقائي يضمن لك التميز أمام مسؤولي التوظيف.",
@@ -162,7 +184,10 @@ const translations = {
 
 class I18n {
     constructor() {
-        this.lang = 'ar';
+        // Detect browser language automatically
+        const browserLang = navigator.language || navigator.userLanguage || 'en';
+        // Default to Arabic if browser is Arabic, otherwise English
+        this.lang = browserLang.startsWith('ar') ? 'ar' : 'en';
     }
 
     setLanguage(lang) {

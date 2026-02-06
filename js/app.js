@@ -96,6 +96,38 @@ const app = {
             document.getElementById('theme-icon-moon').style.display = 'none';
             document.getElementById('theme-icon-sun').style.display = 'block';
         }
+        // Load color theme
+        this.loadColorTheme();
+    },
+
+    // تغيير لوحة الألوان
+    setColorTheme(theme) {
+        const html = document.documentElement;
+
+        // Remove all color themes
+        html.removeAttribute('data-color-theme');
+
+        // Set new theme if not default (blue)
+        if (theme !== 'blue') {
+            html.setAttribute('data-color-theme', theme);
+        }
+
+        // Save to localStorage
+        localStorage.setItem('colorTheme', theme);
+
+        // Update active state on dots
+        document.querySelectorAll('.theme-dot').forEach(dot => {
+            dot.classList.remove('active');
+            if (dot.classList.contains(theme)) {
+                dot.classList.add('active');
+            }
+        });
+    },
+
+    // تحميل لوحة الألوان المحفوظة
+    loadColorTheme() {
+        const saved = localStorage.getItem('colorTheme') || 'blue';
+        this.setColorTheme(saved);
     },
 
     generateAI() {

@@ -90,34 +90,45 @@ class Builder {
         const s = window.store.state.resume;
         const t = (k) => window.i18n.t(k);
 
+        // Helper function to create a label with help tooltip
+        const labelWithHelp = (labelKey, tipKey) => `
+            <div class="form-label-wrapper">
+                <label class="form-label">${t(labelKey)}</label>
+                <span class="help-icon">
+                    <i data-lucide="help-circle"></i>
+                    <span class="tooltip">${t(tipKey)}</span>
+                </span>
+            </div>
+        `;
+
         return `
             <div class="form-section animate-fade-in">
                 <h3 class="form-section-title">${t('steps.personal')}</h3>
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label class="form-label">${t('form.fullName')}</label>
+                        ${labelWithHelp('form.fullName', 'tips.fullName')}
                         <input type="text" class="form-input" value="${s.fullName}" oninput="window.store.updateResume('fullName', this.value)">
                     </div>
                      <div class="form-group">
-                        <label class="form-label">${t('form.jobTitle')}</label>
+                        ${labelWithHelp('form.jobTitle', 'tips.jobTitle')}
                         <input type="text" class="form-input" value="${s.jobTitle}" oninput="window.store.updateResume('jobTitle', this.value)">
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label class="form-label">${t('form.email')}</label>
+                        ${labelWithHelp('form.email', 'tips.email')}
                         <input type="email" class="form-input" value="${s.email}" oninput="window.store.updateResume('email', this.value)">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">${t('form.phone')}</label>
+                        ${labelWithHelp('form.phone', 'tips.phone')}
                         <input type="tel" class="form-input" value="${s.phone}" oninput="window.store.updateResume('phone', this.value)">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">${t('form.photo')}</label>
+                    ${labelWithHelp('form.photo', 'tips.photo')}
                     <div class="file-upload-wrapper">
                          <input type="file" id="photo-upload" class="hidden" accept="image/*" onchange="window.app.builder.handlePhotoUpload(this)">
                          <label for="photo-upload" class="btn btn-outline" style="width: 100%; justify-content: center;">
@@ -128,7 +139,7 @@ class Builder {
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">${t('form.summary')}</label>
+                    ${labelWithHelp('form.summary', 'tips.summary')}
                     <div class="textarea-wrapper">
                         <textarea class="form-input" rows="5" oninput="window.store.updateResume('summary', this.value)">${s.summary}</textarea>
                         <button class="ai-btn" onclick="window.app.generateAI()" title="${t('form.generateAI')}">
@@ -172,7 +183,13 @@ class Builder {
 
         return `
              <div class="form-section animate-fade-in">
-                <h3 class="form-section-title">${t('steps.experience')}</h3>
+                <div class="form-label-wrapper">
+                    <h3 class="form-section-title" style="margin-bottom: 0;">${t('steps.experience')}</h3>
+                    <span class="help-icon">
+                        <i data-lucide="help-circle"></i>
+                        <span class="tooltip">${t('tips.experience')}</span>
+                    </span>
+                </div>
                 <div id="experience-list">
                     ${s.experience.map((job, i) => renderItem(job, i)).join('')}
                 </div>
@@ -207,7 +224,13 @@ class Builder {
 
         return `
              <div class="form-section animate-fade-in">
-                <h3 class="form-section-title">${t('steps.education')}</h3>
+                <div class="form-label-wrapper">
+                    <h3 class="form-section-title" style="margin-bottom: 0;">${t('steps.education')}</h3>
+                    <span class="help-icon">
+                        <i data-lucide="help-circle"></i>
+                        <span class="tooltip">${t('tips.education')}</span>
+                    </span>
+                </div>
                 <div id="education-list">
                     ${s.education.map((edu, i) => renderItem(edu, i)).join('')}
                 </div>
@@ -224,7 +247,13 @@ class Builder {
 
         return `
              <div class="form-section animate-fade-in">
-                <h3 class="form-section-title">${t('steps.skills')}</h3>
+                <div class="form-label-wrapper">
+                    <h3 class="form-section-title" style="margin-bottom: 0;">${t('steps.skills')}</h3>
+                    <span class="help-icon">
+                        <i data-lucide="help-circle"></i>
+                        <span class="tooltip">${t('tips.skills')}</span>
+                    </span>
+                </div>
                 <div class="form-group">
                     <label class="form-label">Comma separated list</label>
                     <textarea class="form-input" rows="4" placeholder="JavaScript, Python, Design..." 
