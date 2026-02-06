@@ -81,6 +81,11 @@ class Builder {
         if (this[renderMethod]) {
             container.innerHTML = this[renderMethod]();
             this.attachDynamicListeners(); // For things like "Add Job" buttons
+
+            // Re-initialize icons in the dynamic content
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
         }
     }
 

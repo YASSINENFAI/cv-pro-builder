@@ -579,19 +579,47 @@ button {
     font-size: 0.9rem;
 }
 
-.form-input {
+.form-input,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="password"],
+textarea {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid var(--border);
+    border: 1px solid #e0e0e0;
+    /* Improved visibility on white background */
     border-radius: var(--radius-sm);
     font-family: inherit;
-    transition: border-color 0.2s;
+    background-color: var(--bg-white);
+    color: var(--text-main);
+    transition: all var(--transition-fast);
 }
 
-.form-input:focus {
+.form-input:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus,
+input[type="password"]:focus,
+textarea:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 2px var(--primary);
+    /* Adapts to Blue, Emerald, Purple, or Rose themes */
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+[data-color-theme="emerald"] .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+[data-color-theme="purple"] .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+[data-color-theme="rose"] .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1);
 }
 
 /* Preview Area */
