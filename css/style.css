@@ -588,8 +588,8 @@ input[type="password"],
 textarea {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid #e0e0e0;
-    /* Improved visibility on white background */
+    border: 2px solid #000000;
+    /* Thicker black border for better visibility */
     border-radius: var(--radius-sm);
     font-family: inherit;
     background-color: var(--bg-white);
@@ -606,8 +606,7 @@ input[type="password"]:focus,
 textarea:focus {
     outline: none;
     border-color: var(--primary);
-    /* Adapts to Blue, Emerald, Purple, or Rose themes */
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
 }
 
 [data-color-theme="emerald"] .form-input:focus {
