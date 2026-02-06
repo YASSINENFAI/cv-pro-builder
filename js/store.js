@@ -1,0 +1,140 @@
+/**
+ * Store with Pub/Sub pattern
+ * Adapts Flat UI Data <-> Nested Storage Data
+ */
+class Store {
+    constructor() {
+        this.state = {
+            lang: 'en', // Default
+            step: 1,
+            template: 'modern',
+            currentCVId: null,
+            title: 'Untitled CV',
+            // Flat structure for UI binding
+            resume: {
+                fullName: '',
+                jobTitle: '',
+                email: '',
+                phone: '',
+                summary: '',
+                address: '',
+                photo: null,
+                experience: [],
+                education: [],
+                skills: []
+            }
+        };
+
+        this.listeners = [];
+        this.saveTimeout = null;
+    }
+
+    subscribe(listener) {
+        this.listeners.push(listener);
+        listener(this.state);
+        return () => {
+            this.listeners = this.listeners.filter(l => l !== listener);
+        };
+    }
+
+    setState(newState) {
+        this.state = { ...this.state, ...newState };
+        this.notify();
+        this.saveCurrentCV(); // Auto-save on state change
+    }
+
+    updateTitle(newTitle) {
+        this.setState({ title: newTitle });
+    }
+
+    updateResume(field, value) {
+        this.setState({
+            resume: {
+                ...this.state.resume,
+                [field]: value
+            }
+        });
+    }
+
+    notify() {
+        this.listeners.forEach(listener => listener(this.state));
+    }
+
+    // REQUIRED: Save function called on input
+    saveCurrentCV() {
+        if (!this.state.currentCVId || !window.cvManager) return;
+
+        // Debounce slightly to avoid hammering localStorage
+        if (this.saveTimeout) clearTimeout(this.saveTimeout);
+
+        this.saveTimeout = setTimeout(() => {
+            // Update Meta
+            window.cvManager.update(this.state.currentCVId, {
+                name: this.state.title,
+                template: this.state.template,
+                language: this.state.lang
+            });
+
+            // Update Data (using special manager method that handles nesting)
+            window.cvManager.saveCurrentCV(this.state.currentCVId, this.state.resume);
+
+            this.showSaveStatus();
+        }, 500);
+    }
+
+    loadCV(cvId) {
+        const cv = window.cvManager.get(cvId);
+        if (cv) {
+            // Transform Nested -> Flat
+            const flatResume = {
+                ...cv.data.personalInfo,
+                experience: cv.data.experience || [],
+                education: cv.data.education || [],
+                skills: cv.data.skills || []
+            };
+
+            this.state = {
+                ...this.state,
+                currentCVId: cv.id,
+                template: cv.template,
+                title: cv.name,
+                lang: cv.language,
+                step: 1,
+                resume: flatResume
+            };
+
+            this.notify();
+            window.cvManager.setActive(cvId);
+        }
+    }
+
+    createNew() {
+        const newCV = window.cvManager.create('Untitled CV');
+        this.loadCV(newCV.id);
+        return newCV;
+    }
+
+    init() {
+        const activeCV = window.cvManager.getActive();
+        if (activeCV) {
+            this.loadCV(activeCV.id);
+        } else {
+            // If no CVs allowed to be empty, create one
+            if (window.cvManager.getAll().length === 0) {
+                this.createNew();
+            }
+        }
+    }
+
+    showSaveStatus() {
+        const statusEl = document.getElementById('save-status');
+        if (statusEl) {
+            statusEl.style.opacity = '1';
+            setTimeout(() => {
+                statusEl.style.opacity = '0';
+            }, 2000);
+        }
+    }
+}
+
+window.store = new Store();
