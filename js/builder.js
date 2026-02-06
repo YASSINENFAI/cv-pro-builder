@@ -112,7 +112,16 @@ class Builder {
                     </div>
                      <div class="form-group">
                         ${labelWithHelp('form.jobTitle', 'tips.jobTitle')}
-                        <input type="text" class="form-input" value="${s.jobTitle}" oninput="window.store.updateResume('jobTitle', this.value)">
+                        <div class="input-with-ai">
+                            <input type="text" class="form-input" id="field-jobTitle" data-ai-field="jobTitle" data-ai-section="jobTitle" 
+                                value="${s.jobTitle}" 
+                                oninput="window.store.updateResume('jobTitle', this.value); window.aiAssistant?.updateButtonState('jobTitle', this.value)">
+                            <button class="ai-assist-btn" id="ai-btn-jobTitle" disabled
+                                onclick="window.aiAssistant?.requestSuggestion('jobTitle', 'jobTitle')"
+                                title="${t('form.generateAI')}">
+                                <i data-lucide="sparkles"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -141,8 +150,12 @@ class Builder {
                 <div class="form-group">
                     ${labelWithHelp('form.summary', 'tips.summary')}
                     <div class="textarea-wrapper">
-                        <textarea class="form-input" rows="5" oninput="window.store.updateResume('summary', this.value)">${s.summary}</textarea>
-                        <button class="ai-btn" onclick="window.app.generateAI()" title="${t('form.generateAI')}">
+                        <textarea class="form-input" id="field-summary" data-ai-field="summary" data-ai-section="summary" 
+                            rows="5" 
+                            oninput="window.store.updateResume('summary', this.value); window.aiAssistant?.updateButtonState('summary', this.value)">${s.summary}</textarea>
+                        <button class="ai-btn" id="ai-btn-summary" 
+                            onclick="window.aiAssistant?.requestSuggestion('summary', 'summary')" 
+                            title="${t('form.generateAI')}">
                             <i data-lucide="sparkles"></i> AI
                         </button>
                     </div>
@@ -176,7 +189,19 @@ class Builder {
                     </div>
                 </div>
                 <div class="form-group">
-                    <textarea class="form-input" rows="3" placeholder="${t('resume.mock.desc')}" oninput="window.app.builder.updateItem('experience', ${index}, 'desc', this.value)">${job.desc}</textarea>
+                    <div class="textarea-wrapper">
+                        <textarea class="form-input" rows="3" 
+                            id="field-exp-desc-${index}" 
+                            data-ai-field="exp-desc-${index}" 
+                            data-ai-section="experience"
+                            placeholder="${t('resume.mock.desc')}" 
+                            oninput="window.app.builder.updateItem('experience', ${index}, 'desc', this.value); window.aiAssistant?.updateButtonState('exp-desc-${index}', this.value)">${job.desc}</textarea>
+                        <button class="ai-btn" id="ai-btn-exp-desc-${index}"
+                            onclick="window.aiAssistant?.requestSuggestion('exp-desc-${index}', 'experience')" 
+                            title="${t('form.generateAI')}">
+                            <i data-lucide="sparkles"></i> AI
+                        </button>
+                    </div>
                 </div>
             </div>
         `;
@@ -256,8 +281,19 @@ class Builder {
                 </div>
                 <div class="form-group">
                     <label class="form-label">Comma separated list</label>
-                    <textarea class="form-input" rows="4" placeholder="JavaScript, Python, Design..." 
-                        oninput="window.store.updateResume('skills', this.value.split(',').map(s=>s.trim()).filter(Boolean))">${s.skills.join(', ')}</textarea>
+                    <div class="textarea-wrapper">
+                        <textarea class="form-input" rows="4" 
+                            id="field-skills" 
+                            data-ai-field="skills" 
+                            data-ai-section="skills"
+                            placeholder="JavaScript, Python, Design..." 
+                            oninput="window.store.updateResume('skills', this.value.split(',').map(s=>s.trim()).filter(Boolean)); window.aiAssistant?.updateButtonState('skills', this.value)">${s.skills.join(', ')}</textarea>
+                        <button class="ai-btn" id="ai-btn-skills"
+                            onclick="window.aiAssistant?.requestSuggestion('skills', 'skills')" 
+                            title="${t('form.generateAI')}">
+                            <i data-lucide="sparkles"></i> AI
+                        </button>
+                    </div>
                 </div>
             </div>
         `;

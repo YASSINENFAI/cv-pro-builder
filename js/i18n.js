@@ -86,6 +86,15 @@ const translations = {
             confirmDelete: "Delete this CV?",
             noCV: "No CVs yet",
             createFirst: "Create your first resume now"
+        },
+        ai: {
+            title: "AI Suggestion",
+            loading: "Thinking...",
+            close: "Close",
+            replace: "Apply",
+            error: "An error occurred. Please try again.",
+            minWords: "Type at least 3 words first",
+            replaced: "Suggestion applied! ✨"
         }
     },
     ar: {
@@ -178,6 +187,15 @@ const translations = {
             confirmDelete: "هل أنت متأكد من رغبتك في حذف هذه السيرة الذاتية؟ لا يمكن التراجع عن هذا الإجراء.",
             noCV: "لا توجد سير ذاتية محفوظة",
             createFirst: "ابدأ رحلتك المهنية بإنشاء سيرتك الذاتية الأولى الآن"
+        },
+        ai: {
+            title: "اقتراح الذكاء الاصطناعي",
+            loading: "جارٍ التفكير...",
+            close: "إغلاق",
+            replace: "تطبيق",
+            error: "حدث خطأ. حاول مرة أخرى.",
+            minWords: "اكتب 3 كلمات على الأقل",
+            replaced: "تم تطبيق الاقتراح! ✨"
         }
     }
 };
