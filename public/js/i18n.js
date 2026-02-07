@@ -3,6 +3,7 @@ const translations = {
         nav: {
             home: "Home",
             create: "Create CV",
+            signIn: "Sign In",
             lang: "العربية"
         },
         tips: {
@@ -102,6 +103,7 @@ const translations = {
             home: "الرئيسية",
             create: "ابدأ التصميم",
             dashboard: "ملفاتي",
+            signIn: "تسجيل الدخول",
             lang: "English"
         },
         tips: {

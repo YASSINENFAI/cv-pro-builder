@@ -235,6 +235,14 @@ const app = {
         if (window.lucide) window.lucide.createIcons();
     },
 
+    handleCreateButtonClick() {
+        if (!window.authManager.user) {
+            window.authManager.signInWithGoogle();
+        } else {
+            this.createNewCV();
+        }
+    },
+
     createNewCV() {
         window.store.createNew();
         this.router.navigate('builder');

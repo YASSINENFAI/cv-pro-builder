@@ -4,22 +4,28 @@
 
 This project is a modern, high-quality CV Builder. Since it is a static web application, it is very easy to run.
 
-### Option 1: The Easy Way (Recommended)
-We have detected that you have **Python** installed. We created a simple script for you:
-
-1. Double-click the file named **`run.bat`** in this folder.
-2. A command window will open, and your browser should automatically launch **http://localhost:8000**.
-3. You can now use the app!
-
-### Option 2: Manual Start
-If you prefer using the terminal:
+### Option 1: Development Mode (Recommended)
+This project is now powered by **Next.js**. To run it locally:
 
 1. Open a terminal in this folder.
-2. Run the command:
+2. Install dependencies (if not already done):
    ```bash
-   python -m http.server 8000
+   npm install
    ```
-3. Open your browser and visit: `http://localhost:8000`
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open your browser and visit: `http://localhost:3000`
+
+### Option 2: Deployment
+The project is optimized for **Vercel**. Simply push your changes to GitHub or use `vercel deploy`.
+
+## ☁️ Supabase Integration (ACTIVE)
+This app now supports Google Login and Cloud Saving via Supabase.
+- **Status:** Connected to project `vyhctjmnuvcfdzvtsiyt`.
+- **Backend:** Google Auth enabled, `cvs` table ready with RLS policies.
+- Ensure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are correct in `.env.local`.
 
 ## 📦 Dependencies
 This project uses **CDN (Content Delivery Network)** links for its libraries, so you do **not** need to install anything manually.

@@ -76,7 +76,12 @@ class Store {
             });
 
             // Update Data (using special manager method that handles nesting)
-            window.cvManager.saveCurrentCV(this.state.currentCVId, this.state.resume);
+            const updatedCV = window.cvManager.saveCurrentCV(this.state.currentCVId, this.state.resume);
+
+            // Cloud Sync if authenticated
+            if (window.authManager && window.authManager.user) {
+                window.authManager.saveCV(this.state.currentCVId, updatedCV);
+            }
 
             this.showSaveStatus();
         }, 500);
