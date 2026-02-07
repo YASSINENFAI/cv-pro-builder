@@ -39,3 +39,4 @@ Just ensure you have an active internet connection when running the app.
 ## 🛠 Troubleshooting
 - **"Port already in use"**: If port 8000 is taken, the command might fail. Try closing other python servers or restarting your computer.
 - **Node.js**: If you wish to use `npm` in the future, please install Node.js from [nodejs.org](https://nodejs.org), but it is **not required** for this version of the project.
+ 

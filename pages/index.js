@@ -2,11 +2,6 @@ import Head from 'next/head';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
 
-/**
- * Next.js Shell for CV Professional
- * This component acts as a wrapper for the existing vanilla JS application
- * while providing Supabase Auth integration.
- */
 export default function Home() {
     const [isReady, setIsReady] = useState(false);
 
@@ -34,7 +29,7 @@ export default function Home() {
             {/* Navigation */}
             <nav className="navbar">
                 <div className="container nav-content">
-                    <a href="#" className="logo" onClick={() => window.app?.router?.navigate('home')}>
+                    <a href="#" className="logo" onClick={(e) => { e.preventDefault(); window.app?.router?.navigate('home'); }}>
                         <i data-lucide="file-text"></i>
                         <span>CV Pro</span>
                     </a>
@@ -205,11 +200,12 @@ export default function Home() {
                 </section>
             </main>
 
-            {/* Scripts */}
-            <Script src="https://unpkg.com/lucide@latest" strategy="beforeInteractive" />
+            {/* External Scripts */}
+            <Script src="https://unpkg.com/lucide@latest" strategy="afterInteractive" />
             <Script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" strategy="lazyOnload" />
-            <Script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" strategy="beforeInteractive" />
+            <Script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" strategy="afterInteractive" />
 
+            {/* Application Scripts in correct order */}
             {isReady && (
                 <>
                     <Script src="/js/cv-manager.js" strategy="afterInteractive" />

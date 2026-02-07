@@ -1,6 +1,4 @@
 {
-  "version": 2,
-  "name": "cv-pro-builder",
-  "cleanUrls": true,
-  "framework": null
+    "name": "cv-pro-builder",
+    "framework": "nextjs"
 }
