@@ -11,6 +11,9 @@ const translations = {
             colorPurple: "Purple",
             colorRose: "Rose"
         },
+        auth: {
+            benefit: "Sign in to save to cloud & access anywhere"
+        },
         tips: {
             fullName: "Enter your full legal name as it appears on official documents.",
             jobTitle: "Use a professional title that matches the job you're applying for.",
@@ -145,6 +148,9 @@ const translations = {
             colorEmerald: "أخضر",
             colorPurple: "بنفسجي",
             colorRose: "وردي"
+        },
+        auth: {
+            benefit: "سجّل لتحفظ سيرتك على السحابة"
         },
         tips: {
             fullName: "أدخل اسمك الكامل كما يظهر في الوثائق الرسمية.",

@@ -167,6 +167,12 @@ const app = {
         const cvs = window.cvManager.getAll();
         const t = window.i18n.t.bind(window.i18n);
 
+        // Show/hide backup toolbar based on CV count
+        const backupToolbar = document.getElementById('backup-toolbar');
+        if (backupToolbar) {
+            backupToolbar.style.display = cvs.length > 0 ? 'flex' : 'none';
+        }
+
         if (cvs.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">

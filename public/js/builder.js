@@ -343,6 +343,15 @@ class Builder {
 
     setTemplate(name) {
         window.store.setState({ template: name });
+        this.updateTemplateUI(name);
+    }
+
+    updateTemplateUI(templateName) {
+        document.querySelectorAll('.template-option').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.template === templateName);
+        });
+        const select = document.getElementById('template-select');
+        if (select) select.value = templateName;
     }
 
     attachDynamicListeners() {

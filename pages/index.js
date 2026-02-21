@@ -65,6 +65,7 @@ export default function Home() {
                         </button>
 
                         <div id="auth-section" className="auth-section">
+                            <span className="auth-tooltip" data-i18n="auth.benefit">Save your CVs to cloud</span>
                             <button className="btn btn-primary" id="login-btn" aria-label="Sign in with Google" onClick={() => window.authManager?.signInWithGoogle()} data-i18n="nav.signIn">
                                 <i data-lucide="log-in"></i> Sign In
                             </button>
@@ -81,7 +82,7 @@ export default function Home() {
                 <section id="home-page" className="page active">
                     <div className="hero">
                         <div className="container hero-content">
-                            <h1 data-i18n="hero.title">أنشئ سيرة ذاتية احترافية في دقائق</h1>
+                            <h1 data-i18n="hero.title">Build a Professional CV in Minutes</h1>
                             <p className="subtitle" data-i18n="hero.subtitle">Fast, Easy, and Free. Create a resume that gets you hired.</p>
                             <div className="hero-actions">
                                 <button className="btn btn-primary btn-lg" aria-label="Start building your CV now" onClick={() => window.app?.router?.navigate('builder')} data-i18n="hero.cta">
@@ -110,22 +111,22 @@ export default function Home() {
                     </div>
 
                     <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
-                        <h2 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '3rem', color: 'var(--text-heading)' }} data-i18n="howItWorks.title">كيف تصمم سيرتك الذاتية؟</h2>
+                        <h2 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '3rem', color: 'var(--text-heading)' }} data-i18n="howItWorks.title">How It Works</h2>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem' }}>
                             <div className="step-card">
                                 <div style={{ fontSize: '4rem', fontWeight: 900, color: 'var(--border)', marginBottom: '1rem' }}>1</div>
-                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }} data-i18n="howItWorks.step1.title">اختر القالب</h3>
-                                <p style={{ color: 'var(--text-muted)' }} data-i18n="howItWorks.step1.desc">مجموعة متنوعة من القوالب الاحترافية تناسب جميع المجالات.</p>
+                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }} data-i18n="howItWorks.step1.title">Choose Template</h3>
+                                <p style={{ color: 'var(--text-muted)' }} data-i18n="howItWorks.step1.desc">Select from a variety of professional templates for all fields.</p>
                             </div>
                             <div className="step-card">
                                 <div style={{ fontSize: '4rem', fontWeight: 900, color: 'var(--border)', marginBottom: '1rem' }}>2</div>
-                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }} data-i18n="howItWorks.step2.title">أدخل بياناتك</h3>
-                                <p style={{ color: 'var(--text-muted)' }} data-i18n="howItWorks.step2.desc">املأ الخانات بسهولة. نحن نهتم بالتنسيق تلقائياً.</p>
+                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }} data-i18n="howItWorks.step2.title">Enter Your Data</h3>
+                                <p style={{ color: 'var(--text-muted)' }} data-i18n="howItWorks.step2.desc">Fill in the fields easily. We handle formatting automatically.</p>
                             </div>
                             <div className="step-card">
                                 <div style={{ fontSize: '4rem', fontWeight: 900, color: 'var(--border)', marginBottom: '1rem' }}>3</div>
-                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }} data-i18n="howItWorks.step3.title">حمل الملف</h3>
-                                <p style={{ color: 'var(--text-muted)' }} data-i18n="howItWorks.step3.desc">تصدير فوري بجودة عالية PDF جاهز للإرسال.</p>
+                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }} data-i18n="howItWorks.step3.title">Download</h3>
+                                <p style={{ color: 'var(--text-muted)' }} data-i18n="howItWorks.step3.desc">Instant export to high-quality PDF ready to send.</p>
                             </div>
                         </div>
                     </div>
@@ -146,17 +147,17 @@ export default function Home() {
                             </div>
                         </div>
 
-                        <div className="backup-toolbar">
+                        <div className="backup-toolbar" id="backup-toolbar">
                             <div className="backup-info">
                                 <i data-lucide="hard-drive"></i>
                                 <span data-i18n="dashboard.backupInfo">احفظ نسخة احتياطية من سيرتك الذاتية على جهازك</span>
                             </div>
                             <div className="backup-actions">
-                                <button className="btn btn-outline" aria-label="Import CV from file" onClick={() => window.app?.importCV()}>
-                                    <i data-lucide="upload"></i> <span data-i18n="dashboard.import">استيراد ملف</span>
+                                <button className="btn btn-outline" id="import-btn" aria-label="Import CV from file" onClick={() => window.app?.importCV()}>
+                                    <i data-lucide="upload"></i> <span data-i18n="dashboard.import">Import</span>
                                 </button>
-                                <button className="btn btn-outline" aria-label="Export all CVs" onClick={() => window.app?.exportAllCVs()}>
-                                    <i data-lucide="download"></i> <span data-i18n="dashboard.exportAll">تصدير الكل</span>
+                                <button className="btn btn-outline" id="export-btn" aria-label="Export all CVs" onClick={() => window.app?.exportAllCVs()}>
+                                    <i data-lucide="download"></i> <span data-i18n="dashboard.exportAll">Export All</span>
                                 </button>
                             </div>
                         </div>
@@ -193,13 +194,31 @@ export default function Home() {
 
                         <main className="preview-area">
                             <div className="preview-toolbar">
-                                <select id="template-select" aria-label="Choose CV template" onChange={(e) => window.app?.builder?.setTemplate(e.target.value)}>
-                                    <option value="modern" data-i18n="builder.templates.modern">Modern Professional</option>
-                                    <option value="minimal" data-i18n="builder.templates.minimal">Minimalist Clean</option>
-                                    <option value="creative" data-i18n="builder.templates.creative">Creative Designer</option>
-                                    <option value="executive" data-i18n="builder.templates.executive">Corporate Formal</option>
-                                    <option value="technical" data-i18n="builder.templates.technical">Elegant Premium</option>
-                                </select>
+                                <div className="template-selector">
+                                    <label className="template-label" data-i18n="builder.template">Template:</label>
+                                    <div className="template-options">
+                                        <button className="template-option active" data-template="modern" onClick={() => window.app?.builder?.setTemplate('modern')} title="Modern Professional">
+                                            <div className="template-preview modern"></div>
+                                            <span data-i18n="builder.templates.modern">Modern</span>
+                                        </button>
+                                        <button className="template-option" data-template="minimal" onClick={() => window.app?.builder?.setTemplate('minimal')} title="Minimalist Clean">
+                                            <div className="template-preview minimal"></div>
+                                            <span data-i18n="builder.templates.minimal">Minimal</span>
+                                        </button>
+                                        <button className="template-option" data-template="creative" onClick={() => window.app?.builder?.setTemplate('creative')} title="Creative Designer">
+                                            <div className="template-preview creative"></div>
+                                            <span data-i18n="builder.templates.creative">Creative</span>
+                                        </button>
+                                        <button className="template-option" data-template="executive" onClick={() => window.app?.builder?.setTemplate('executive')} title="Corporate Formal">
+                                            <div className="template-preview executive"></div>
+                                            <span data-i18n="builder.templates.executive">Executive</span>
+                                        </button>
+                                        <button className="template-option" data-template="technical" onClick={() => window.app?.builder?.setTemplate('technical')} title="Elegant Premium">
+                                            <div className="template-preview technical"></div>
+                                            <span data-i18n="builder.templates.technical">Technical</span>
+                                        </button>
+                                    </div>
+                                </div>
                                 <button className="btn btn-success" aria-label="Download CV as PDF" onClick={() => window.app?.pdf?.download()}>
                                     <i data-lucide="download"></i> <span data-i18n="builder.download">Download PDF</span>
                                 </button>
