@@ -74,6 +74,7 @@ const translations = {
         builder: {
             details: "CV Details",
             saved: "Auto-saved",
+            savedLocal: "Saved locally",
             step: "Step",
             back: "Back",
             next: "Next",
@@ -210,6 +211,7 @@ const translations = {
         builder: {
             details: "بيانات السيرة الذاتية",
             saved: "تم الحفظ تلقائياً",
+            savedLocal: "حفظ محلي مؤقت",
             step: "الخطوة",
             back: "رجوع",
             next: "التالي: القسم القادم",

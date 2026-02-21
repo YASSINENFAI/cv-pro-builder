@@ -208,8 +208,23 @@ class AIAssistant {
         window.app.showToast(window.i18n?.t('ai.replaced') || 'تم تطبيق الاقتراح! ✨', 'success');
 
         this.closeModal();
+    // Initialize and expose to window
+    initFromExistingData() {
+        const fields = ['jobTitle', 'summary', 'skills'];
+        fields.forEach(fieldId => {
+            const field = document.querySelector(`[data-ai-field="${fieldId}"]`);
+            if (field) {
+                this.updateButtonState(fieldId, field.value || field.textContent);
+            }
+        });
     }
 }
 
-// Initialize and expose to window
 window.aiAssistant = new AIAssistant();
+
+// Initialize button states after DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => window.aiAssistant.initFromExistingData());
+} else {
+    setTimeout(() => window.aiAssistant.initFromExistingData(), 100);
+}

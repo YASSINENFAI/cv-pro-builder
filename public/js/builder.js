@@ -113,13 +113,13 @@ class Builder {
                 <div class="form-row">
                     <div class="form-group">
                         ${labelWithHelp('form.fullName', 'tips.fullName')}
-                        <input type="text" class="form-input" value="${s.fullName}" oninput="window.store.updateResume('fullName', this.value)">
+                        <input type="text" class="form-input" value="${s.fullName}" maxlength="50" oninput="window.store.updateResume('fullName', this.value)">
                     </div>
                      <div class="form-group">
                         ${labelWithHelp('form.jobTitle', 'tips.jobTitle')}
                         <div class="input-with-ai">
                             <input type="text" class="form-input" id="field-jobTitle" data-ai-field="jobTitle" data-ai-section="jobTitle" 
-                                value="${s.jobTitle}" 
+                                value="${s.jobTitle}" maxlength="50"
                                 oninput="window.store.updateResume('jobTitle', this.value); window.aiAssistant?.updateButtonState('jobTitle', this.value)">
                             <button class="ai-assist-btn" id="ai-btn-jobTitle" disabled
                                 onclick="window.aiAssistant?.requestSuggestion('jobTitle', 'jobTitle')"
@@ -133,11 +133,11 @@ class Builder {
                 <div class="form-row">
                     <div class="form-group">
                         ${labelWithHelp('form.email', 'tips.email')}
-                        <input type="email" class="form-input" value="${s.email}" oninput="window.store.updateResume('email', this.value)">
+                        <input type="email" class="form-input" value="${s.email}" maxlength="100" oninput="window.store.updateResume('email', this.value)">
                     </div>
                     <div class="form-group">
                         ${labelWithHelp('form.phone', 'tips.phone')}
-                        <input type="tel" class="form-input" value="${s.phone}" oninput="window.store.updateResume('phone', this.value)">
+                        <input type="tel" class="form-input" value="${s.phone}" maxlength="20" oninput="window.store.updateResume('phone', this.value)">
                     </div>
                 </div>
 
@@ -156,7 +156,7 @@ class Builder {
                     ${labelWithHelp('form.summary', 'tips.summary')}
                     <div class="textarea-wrapper">
                         <textarea class="form-input" id="field-summary" data-ai-field="summary" data-ai-section="summary" 
-                            rows="5" 
+                            rows="5" maxlength="500"
                             oninput="window.store.updateResume('summary', this.value); window.aiAssistant?.updateButtonState('summary', this.value)">${s.summary}</textarea>
                         <button class="ai-btn" id="ai-btn-summary" 
                             onclick="window.aiAssistant?.requestSuggestion('summary', 'summary')" 
@@ -287,7 +287,7 @@ class Builder {
                 <div class="form-group">
                     <label class="form-label">${t('form.skillsLabel')}</label>
                     <div class="textarea-wrapper">
-                        <textarea class="form-input" rows="4" 
+                        <textarea class="form-input" rows="4" maxlength="300"
                             id="field-skills" 
                             data-ai-field="skills" 
                             data-ai-section="skills"

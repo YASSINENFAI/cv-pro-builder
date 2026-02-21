@@ -48,12 +48,21 @@ class Store {
     }
 
     updateResume(field, value) {
-        this.setState({
+        const newState = {
             resume: {
                 ...this.state.resume,
                 [field]: value
             }
-        });
+        };
+        
+        if (field === 'fullName' && value && value.trim()) {
+            const name = value.trim().replace(/\s+/g, '_');
+            newState.title = `${name}_Resume`;
+            const titleInput = document.getElementById('cv-title-input');
+            if (titleInput) titleInput.value = newState.title;
+        }
+        
+        this.setState(newState);
     }
 
     notify() {
@@ -133,7 +142,14 @@ class Store {
 
     showSaveStatus() {
         const statusEl = document.getElementById('save-status');
+        const textEl = statusEl?.querySelector('[data-i18n]');
         if (statusEl) {
+            const isGuest = window.authManager?.isGuest ?? true;
+            const msgKey = isGuest ? 'builder.savedLocal' : 'builder.saved';
+            if (textEl) {
+                textEl.setAttribute('data-i18n', msgKey);
+                textEl.textContent = window.i18n?.t(msgKey) || (isGuest ? 'Saved locally' : 'Saved');
+            }
             statusEl.style.opacity = '1';
             setTimeout(() => {
                 statusEl.style.opacity = '0';

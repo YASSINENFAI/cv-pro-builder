@@ -48,6 +48,10 @@ class AuthManager {
         }
     }
 
+    get isGuest() {
+        return !this.user;
+    }
+
     async signInWithGoogle() {
         if (!this.supabase) return;
 

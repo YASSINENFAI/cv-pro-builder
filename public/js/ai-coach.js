@@ -55,22 +55,28 @@ class AICoach {
     open() {
         this.isOpen = true;
         let panel = document.getElementById('ai-coach-panel');
+        let overlay = document.getElementById('ai-coach-overlay');
         if (!panel) {
             this.createPanel();
             panel = document.getElementById('ai-coach-panel');
+            overlay = document.getElementById('ai-coach-overlay');
         }
         panel.classList.add('open');
+        if (overlay) overlay.classList.add('active');
         this.renderMenu();
     }
 
     close() {
         this.isOpen = false;
         const panel = document.getElementById('ai-coach-panel');
+        const overlay = document.getElementById('ai-coach-overlay');
         if (panel) panel.classList.remove('open');
+        if (overlay) overlay.classList.remove('active');
     }
 
     createPanel() {
         const html = `
+            <div id="ai-coach-overlay" class="ai-coach-overlay" onclick="window.aiCoach.close()"></div>
             <div id="ai-coach-panel" class="ai-coach-panel">
                 <div class="ai-coach-header">
                     <div class="ai-coach-title">
@@ -130,6 +136,8 @@ class AICoach {
         if (toolId === 'changeTone') { this.showToneForm(); return; }
         if (toolId === 'coverLetter') { this.showCoverLetterForm(); return; }
         if (toolId === 'generateBullets') { this.showBulletsForm(); return; }
+        if (toolId === 'generateSummary') { this.showSummaryForm(); return; }
+        if (toolId === 'suggestSkills') { this.showSkillsForm(); return; }
 
         this.showLoading();
 
@@ -482,6 +490,71 @@ class AICoach {
             </div>
         `;
         if (window.lucide) window.lucide.createIcons();
+    }
+
+    showSummaryForm() {
+        const body = document.getElementById('ai-coach-body');
+        const resume = this.getResumeData();
+        body.innerHTML = `
+            <div class="ai-coach-form">
+                <h4>${this.t('Write Professional Summary', 'كتابة ملخص مهني')}</h4>
+                <p class="ai-coach-hint">${this.t('Enter your job title to generate a tailored summary', 'أدخل المسمى الوظيفي لتوليد ملخص مناسب')}</p>
+                <div class="form-group">
+                    <label class="form-label">${this.t('Job Title', 'المسمى الوظيفي')}</label>
+                    <input type="text" id="sum-title" class="form-input" value="${resume.jobTitle}" placeholder="${this.t('e.g. Senior Developer', 'مثال: مطور أول')}" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">${this.t('Years of Experience (optional)', 'سنوات الخبرة (اختياري)')}</label>
+                    <input type="number" id="sum-years" class="form-input" placeholder="${this.t('e.g. 5', 'مثال: 5')}" />
+                </div>
+                <div class="ai-coach-actions">
+                    <button class="btn btn-outline" onclick="window.aiCoach.renderMenu()"><i data-lucide="arrow-left"></i> ${this.t('Back', 'رجوع')}</button>
+                    <button class="btn btn-primary" onclick="window.aiCoach.submitSummary()"><i data-lucide="file-text"></i> ${this.t('Generate', 'توليد')}</button>
+                </div>
+            </div>
+        `;
+        if (window.lucide) window.lucide.createIcons();
+    }
+
+    async submitSummary() {
+        const jobTitle = document.getElementById('sum-title')?.value;
+        const years = document.getElementById('sum-years')?.value || '';
+        if (!jobTitle) { window.app?.showToast(this.t('Enter a job title', 'أدخل المسمى الوظيفي'), 'error'); return; }
+        this.showLoading();
+        try {
+            const { result } = await this.callAPI('generateSummary', { jobTitle, years });
+            this.showResult('generateSummary', result);
+        } catch (err) { this.showError(err.message); }
+    }
+
+    showSkillsForm() {
+        const body = document.getElementById('ai-coach-body');
+        const resume = this.getResumeData();
+        body.innerHTML = `
+            <div class="ai-coach-form">
+                <h4>${this.t('Suggest Skills', 'اقتراح مهارات')}</h4>
+                <p class="ai-coach-hint">${this.t('Enter your job title to get relevant skill recommendations', 'أدخل المسمى الوظيفي للحصول على توصيات مهارات مناسبة')}</p>
+                <div class="form-group">
+                    <label class="form-label">${this.t('Job Title', 'المسمى الوظيفي')}</label>
+                    <input type="text" id="sk-title" class="form-input" value="${resume.jobTitle}" placeholder="${this.t('e.g. UX Designer', 'مثال: مصمم تجربة المستخدم')}" />
+                </div>
+                <div class="ai-coach-actions">
+                    <button class="btn btn-outline" onclick="window.aiCoach.renderMenu()"><i data-lucide="arrow-left"></i> ${this.t('Back', 'رجوع')}</button>
+                    <button class="btn btn-primary" onclick="window.aiCoach.submitSkills()"><i data-lucide="lightbulb"></i> ${this.t('Get Suggestions', 'احصل على اقتراحات')}</button>
+                </div>
+            </div>
+        `;
+        if (window.lucide) window.lucide.createIcons();
+    }
+
+    async submitSkills() {
+        const jobTitle = document.getElementById('sk-title')?.value;
+        if (!jobTitle) { window.app?.showToast(this.t('Enter a job title', 'أدخل المسمى الوظيفي'), 'error'); return; }
+        this.showLoading();
+        try {
+            const { result } = await this.callAPI('suggestSkills', { jobTitle });
+            this.renderSkillsResult(typeof result === 'object' ? result : {});
+        } catch (err) { this.showError(err.message); }
     }
 
     async submitBullets() {

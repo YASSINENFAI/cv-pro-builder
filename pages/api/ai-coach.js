@@ -34,8 +34,8 @@ export default async function handler(req, res) {
         generateSummary: {
             system: "You are an expert resume writer. Generate a compelling professional summary. Return ONLY the summary text (2-3 sentences). No labels or prefixes.",
             user: isAr
-                ? `اكتب ملخصاً مهنياً احترافياً (2-3 جمل) بناءً على: المسمى الوظيفي: "${data.jobTitle || ''}", المهارات: "${data.skills || ''}", الخبرة: "${data.experience || ''}". اكتب بالعربية.`
-                : `Write a professional summary (2-3 sentences) based on: Job Title: "${data.jobTitle || ''}", Skills: "${data.skills || ''}", Experience: "${data.experience || ''}".`
+                ? `اكتب ملخصاً مهنياً احترافياً (2-3 جمل) بناءً على:\n- المسمى الوظيفي: "${data.jobTitle || ''}"\n- سنوات الخبرة: "${data.years || 'غير محدد'}"\n- المهارات: "${data.skills || ''}"\n- الخبرة: "${data.experience || ''}".\nاكتب بالعربية.`
+                : `Write a professional summary (2-3 sentences) based on:\n- Job Title: "${data.jobTitle || ''}"\n- Years of Experience: "${data.years || 'not specified'}"\n- Skills: "${data.skills || ''}"\n- Experience: "${data.experience || ''}".`
         },
         atsAnalysis: {
             system: "You are an ATS (Applicant Tracking System) expert. Analyze the resume against the job description. Return a JSON object with: {score: number 0-100, missingKeywords: string[], suggestions: string[], strengths: string[]}. Return ONLY valid JSON.",
