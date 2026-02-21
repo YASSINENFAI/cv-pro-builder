@@ -17,8 +17,17 @@ class Router {
         });
     }
 
+    requiresAuth(pageId) {
+        return pageId === 'builder' || pageId === 'dashboard';
+    }
+
     navigate(pageId, addToHistory = true) {
         if (!this.routes.includes(pageId)) return;
+
+        if (this.requiresAuth(pageId) && !window.authManager?.user) {
+            window.authManager?.signInWithGoogle();
+            return;
+        }
 
         // Hide all pages
         document.querySelectorAll('.page').forEach(p => {
