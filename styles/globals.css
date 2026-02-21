@@ -246,9 +246,20 @@ button {
     font-size: var(--font-sm);
 }
 
+.btn {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
 .btn-primary {
     background: var(--primary);
     color: white;
+    min-height: 44px;
+    min-width: 44px;
 }
 
 .btn-primary:hover {
@@ -343,6 +354,44 @@ button {
 .nav-actions .btn-ghost:hover {
     color: var(--primary);
     background: rgba(var(--primary-rgb), 0.05);
+}
+
+.hamburger-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: var(--text-main);
+}
+
+.hamburger-btn i {
+    width: 24px;
+    height: 24px;
+}
+
+.nav-mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nav-mobile-menu.active {
+    display: flex;
+}
+
+.nav-mobile-menu .btn {
+    width: 100%;
+    justify-content: center;
 }
 
 /* Pages */
@@ -1578,20 +1627,54 @@ textarea:focus {
         --font-3xl: 1.5rem;
     }
 
+    .hamburger-btn {
+        display: flex;
+    }
+
+    .nav-actions {
+        display: none;
+    }
+
+    .nav-actions.active {
+        display: flex;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: var(--bg-white);
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0.5rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .theme-selector {
+        display: none;
+    }
+
+    .auth-tooltip {
+        display: none;
+    }
+
     .hero {
-        padding: 4rem 0 3rem;
+        padding: 4rem 1rem 3rem;
     }
 
     .hero h1 {
-        font-size: var(--font-4xl);
+        font-size: var(--font-3xl);
     }
 
     .subtitle {
-        font-size: var(--font-base);
+        font-size: var(--font-sm);
+    }
+
+    .hero-actions {
+        flex-direction: column;
     }
 
     .hero-actions .btn {
-        padding: 0.875rem 1.5rem;
+        width: 100%;
+        padding: 1rem;
         font-size: var(--font-base);
     }
 
@@ -1599,35 +1682,25 @@ textarea:focus {
         grid-template-columns: 1fr;
         margin-top: 3rem;
         gap: 1.5rem;
+        padding: 0 1rem;
     }
 
     .feature-card {
         padding: 1.5rem;
     }
 
-    .nav-actions {
-        gap: 0.5rem;
-    }
-
-    .nav-actions .btn-ghost span {
-        display: none;
-    }
-
-    .nav-actions .btn-primary {
-        padding: 0.5rem 1rem;
-        font-size: var(--font-sm);
-    }
-
-    .navbar {
-        height: 60px;
-    }
-
-    .logo span {
-        font-size: 1.25rem;
+    .step-card {
+        padding: 1.5rem 1rem;
     }
 
     .dashboard-container {
-        padding: 1.5rem 1rem;
+        padding: 1rem;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
     }
 
     .dashboard-header h1 {
@@ -1638,6 +1711,10 @@ textarea:focus {
         grid-template-columns: 1fr;
     }
 
+    .cv-card {
+        margin-bottom: 1rem;
+    }
+
     .cv-card-actions {
         flex-wrap: wrap;
     }
@@ -1645,57 +1722,132 @@ textarea:focus {
     .cv-card-actions .btn {
         flex: 1 1 45%;
         min-width: auto;
+        font-size: var(--font-xs);
+        padding: 0.5rem;
     }
 
-    .preview-toolbar {
+    .backup-toolbar {
         flex-direction: column;
-        width: 100%;
-        gap: 0.5rem;
+        padding: 1rem;
     }
 
-    .preview-toolbar select,
-    .preview-toolbar .btn {
+    .backup-info {
+        text-align: center;
+    }
+
+    .backup-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .backup-actions .btn {
         width: 100%;
         justify-content: center;
     }
 
+    /* Builder Mobile */
+    .builder-layout {
+        flex-direction: column;
+    }
+
+    .editor-sidebar {
+        width: 100%;
+        height: auto;
+        max-height: 50vh;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .preview-area {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .resume-paper {
+        width: 100%;
+        min-width: 210mm;
+        transform: scale(0.45);
+        transform-origin: top left;
+    }
+
+    .preview-toolbar {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .template-selector {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .template-options {
+        width: max-content;
+    }
+
+    .toolbar-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .toolbar-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* AI Coach Mobile */
+    .ai-coach-panel {
+        width: 100%;
+        right: -100%;
+    }
+
+    [dir="rtl"] .ai-coach-panel {
+        left: -100%;
+    }
+
+    /* Editor Forms */
     .editor-forms {
-        padding: var(--spacing-md);
+        padding: 1rem;
     }
 
     .form-row {
         flex-direction: column;
-        gap: 0;
     }
 
-    .form-row .form-group {
-        margin-bottom: 1rem;
+    .form-group {
+        width: 100%;
     }
 
-    .tooltip {
-        max-width: 200px;
-        font-size: var(--font-xs);
+    .form-input, .form-textarea {
+        font-size: 16px;
     }
 
-    .theme-selector {
-        margin-left: 0;
-        margin-top: 0.5rem;
+    .editor-footer {
+        flex-direction: column;
+        gap: 0.5rem;
     }
 
-    .confirm-modal-content {
-        padding: 1.5rem;
-        width: 95%;
+    .editor-footer .btn {
+        width: 100%;
+        justify-content: center;
     }
 
-    .toast {
-        right: 1rem;
-        left: 1rem;
-        bottom: 1rem;
+    /* Empty State Mobile */
+    .empty-state {
+        padding: 2rem 1rem;
     }
 
-    [dir="rtl"] .toast {
-        left: 1rem;
-        right: 1rem;
+    .onboarding-features {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* 404 Page */
+    .error-title {
+        font-size: 4rem;
+    }
+
+    .error-message {
+        font-size: 1.25rem;
     }
 }
 

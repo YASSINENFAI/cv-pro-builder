@@ -5,7 +5,7 @@ export default async function handler(req, res) {
     // Enable CORS
     const allowedOrigins = [
         'http://localhost:3000',
-        'https://cv-pro-builder.vercel.app'
+        'https://www.cvpersonal.xyz'
     ];
     const origin = req.headers.origin;
     if (allowedOrigins.includes(origin)) {
@@ -121,7 +121,7 @@ export default async function handler(req, res) {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${openRouterKey}`,
-                    'HTTP-Referer': 'https://cv-pro-builder.vercel.app', // Required by OpenRouter
+                    'HTTP-Referer': 'https://www.cvpersonal.xyz', // Required by OpenRouter
                     'X-Title': 'CV Pro Builder'
                 },
                 body: JSON.stringify({

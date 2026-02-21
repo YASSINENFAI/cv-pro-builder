@@ -18,16 +18,17 @@ export default function Home() {
             <Head>
                 <title>CV Pro Builder - Free Professional Resume Builder Online</title>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                <meta name="google-site-verification" content="zeXi6m7Zq7mLEqw3vaKfKUXyuL1pqGvM8BJiw_ezZqk" />
                 <meta name="description" content="Create a professional CV in minutes. Free online resume builder with ATS-friendly templates, AI-powered suggestions, and instant PDF download. No hidden fees." />
                 <meta name="keywords" content="CV builder, resume builder, free CV maker, professional resume, ATS friendly CV, PDF resume, online CV creator, سيرة ذاتية, إنشاء سيرة ذاتية" />
                 <meta property="og:title" content="CV Pro Builder - Free Professional Resume Builder" />
                 <meta property="og:description" content="Create a professional CV in minutes. Free, ATS-friendly templates with AI suggestions and instant PDF download." />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://cv-pro-builder.vercel.app" />
+                <meta property="og:url" content="https://www.cvpersonal.xyz" />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="CV Pro Builder - Free Professional Resume Builder" />
                 <meta name="twitter:description" content="Create a professional CV in minutes. Free, ATS-friendly templates with AI suggestions." />
-                <link rel="canonical" href="https://cv-pro-builder.vercel.app" />
+                <link rel="canonical" href="https://www.cvpersonal.xyz" />
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
                 <link
@@ -44,7 +45,11 @@ export default function Home() {
                         <span>CV Pro</span>
                     </a>
 
-                    <div className="nav-actions">
+                    <button className="hamburger-btn" id="hamburger-btn" aria-label="Open menu" onClick={() => document.getElementById('nav-mobile-menu')?.classList.toggle('active')}>
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <div className="nav-actions" id="nav-actions">
                         <button className="btn btn-ghost" id="nav-dashboard-btn" style={{ display: 'none' }} aria-label="My CVs Dashboard" onClick={() => window.app?.router?.navigate('dashboard')}>
                             <i data-lucide="folder"></i> <span data-i18n="nav.dashboard">My CVs</span>
                         </button>
@@ -75,6 +80,25 @@ export default function Home() {
                     </div>
                 </div>
             </nav>
+
+            {/* Mobile Menu */}
+            <div className="nav-mobile-menu" id="nav-mobile-menu">
+                <button className="btn btn-ghost" id="nav-dashboard-btn-mobile" style={{ display: 'none' }} aria-label="My CVs" onClick={() => { window.app?.router?.navigate('dashboard'); document.getElementById('nav-mobile-menu')?.classList.remove('active'); }}>
+                    <i data-lucide="folder"></i> <span data-i18n="nav.dashboard">My CVs</span>
+                </button>
+                <button className="btn btn-ghost" id="lang-toggle-mobile" aria-label="Switch language" onClick={() => { window.app?.toggleLanguage(); document.getElementById('nav-mobile-menu')?.classList.remove('active'); }}>
+                    <i data-lucide="globe"></i> <span id="current-lang-mobile" data-i18n="nav.lang">العربية</span>
+                </button>
+                <button className="btn btn-ghost" id="theme-toggle-mobile" aria-label="Toggle dark mode" onClick={() => { window.app?.toggleTheme(); document.getElementById('nav-mobile-menu')?.classList.remove('active'); }}>
+                    <i data-lucide="moon"></i> <span>Dark Mode</span>
+                </button>
+                <button className="btn btn-primary" id="login-btn-mobile" aria-label="Sign in" onClick={() => { window.authManager?.signInWithGoogle(); document.getElementById('nav-mobile-menu')?.classList.remove('active'); }}>
+                    <i data-lucide="log-in"></i> <span data-i18n="nav.signIn">Sign In</span>
+                </button>
+                <button className="btn btn-primary" id="nav-create-btn-mobile" aria-label="Create CV" onClick={() => { window.app?.handleCreateButtonClick(); document.getElementById('nav-mobile-menu')?.classList.remove('active'); }}>
+                    <i data-lucide="plus"></i> <span data-i18n="nav.create">Create CV</span>
+                </button>
+            </div>
 
             {/* Pages Container */}
             <main id="main-content">

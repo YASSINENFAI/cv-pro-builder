@@ -1,5 +1,5 @@
 export default async function handler(req, res) {
-    const allowedOrigins = ['http://localhost:3000', 'https://cv-pro-builder.vercel.app'];
+    const allowedOrigins = ['http://localhost:3000', 'https://www.cvpersonal.xyz'];
     const origin = req.headers.origin;
     if (allowedOrigins.includes(origin)) {
         res.setHeader('Access-Control-Allow-Origin', origin);
@@ -153,7 +153,7 @@ async function callAI(system, user, { geminiKey, groqKey, openRouterKey, maxToke
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${openRouterKey}`,
-                    'HTTP-Referer': 'https://cv-pro-builder.vercel.app',
+                    'HTTP-Referer': 'https://www.cvpersonal.xyz',
                     'X-Title': 'CV Pro Builder'
                 },
                 body: JSON.stringify({
