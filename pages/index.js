@@ -16,8 +16,18 @@ export default function Home() {
     return (
         <div id="app">
             <Head>
-                <title>CV Professional - Build Your Resume</title>
+                <title>CV Pro Builder - Free Professional Resume Builder Online</title>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                <meta name="description" content="Create a professional CV in minutes. Free online resume builder with ATS-friendly templates, AI-powered suggestions, and instant PDF download. No hidden fees." />
+                <meta name="keywords" content="CV builder, resume builder, free CV maker, professional resume, ATS friendly CV, PDF resume, online CV creator, سيرة ذاتية, إنشاء سيرة ذاتية" />
+                <meta property="og:title" content="CV Pro Builder - Free Professional Resume Builder" />
+                <meta property="og:description" content="Create a professional CV in minutes. Free, ATS-friendly templates with AI suggestions and instant PDF download." />
+                <meta property="og:type" content="website" />
+                <meta property="og:url" content="https://cv-pro-builder.vercel.app" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="CV Pro Builder - Free Professional Resume Builder" />
+                <meta name="twitter:description" content="Create a professional CV in minutes. Free, ATS-friendly templates with AI suggestions." />
+                <link rel="canonical" href="https://cv-pro-builder.vercel.app" />
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
                 <link
@@ -27,40 +37,40 @@ export default function Home() {
             </Head>
 
             {/* Navigation */}
-            <nav className="navbar">
+            <nav className="navbar" role="navigation" aria-label="Main navigation">
                 <div className="container nav-content">
-                    <a href="#" className="logo" onClick={(e) => { e.preventDefault(); window.app?.router?.navigate('home'); }}>
+                    <a href="#" className="logo" aria-label="CV Pro - Go to homepage" onClick={(e) => { e.preventDefault(); window.app?.router?.navigate('home'); }}>
                         <i data-lucide="file-text"></i>
                         <span>CV Pro</span>
                     </a>
 
                     <div className="nav-actions">
-                        <button className="btn btn-ghost" id="nav-dashboard-btn" style={{ display: 'none' }} onClick={() => window.app?.router?.navigate('dashboard')}>
+                        <button className="btn btn-ghost" id="nav-dashboard-btn" style={{ display: 'none' }} aria-label="My CVs Dashboard" onClick={() => window.app?.router?.navigate('dashboard')}>
                             <i data-lucide="folder"></i> <span data-i18n="nav.dashboard">My CVs</span>
                         </button>
-                        <button className="btn btn-ghost" id="lang-toggle" onClick={() => window.app?.toggleLanguage()}>
+                        <button className="btn btn-ghost" id="lang-toggle" aria-label="Switch language" onClick={() => window.app?.toggleLanguage()}>
                             <i data-lucide="globe"></i>
                             <span id="current-lang" data-i18n="nav.lang">العربية</span>
                         </button>
-                        <div className="theme-selector" data-i18n-title="nav.theme">
+                        <div className="theme-selector" role="group" aria-label="Color theme selector" data-i18n-title="nav.theme">
                             <span className="theme-label" data-i18n="nav.theme">Color</span>
-                            <span className="theme-dot blue active" onClick={() => window.app?.setColorTheme('blue')} data-i18n-title="nav.colorBlue"></span>
-                            <span className="theme-dot emerald" onClick={() => window.app?.setColorTheme('emerald')} data-i18n-title="nav.colorEmerald"></span>
-                            <span className="theme-dot purple" onClick={() => window.app?.setColorTheme('purple')} data-i18n-title="nav.colorPurple"></span>
-                            <span className="theme-dot rose" onClick={() => window.app?.setColorTheme('rose')} data-i18n-title="nav.colorRose"></span>
+                            <span className="theme-dot blue active" role="button" tabIndex="0" aria-label="Blue theme" onClick={() => window.app?.setColorTheme('blue')} data-i18n-title="nav.colorBlue"></span>
+                            <span className="theme-dot emerald" role="button" tabIndex="0" aria-label="Emerald theme" onClick={() => window.app?.setColorTheme('emerald')} data-i18n-title="nav.colorEmerald"></span>
+                            <span className="theme-dot purple" role="button" tabIndex="0" aria-label="Purple theme" onClick={() => window.app?.setColorTheme('purple')} data-i18n-title="nav.colorPurple"></span>
+                            <span className="theme-dot rose" role="button" tabIndex="0" aria-label="Rose theme" onClick={() => window.app?.setColorTheme('rose')} data-i18n-title="nav.colorRose"></span>
                         </div>
-                        <button className="btn btn-ghost theme-toggle" id="theme-toggle" onClick={() => window.app?.toggleTheme()} title="تغيير الوضع">
+                        <button className="btn btn-ghost theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" onClick={() => window.app?.toggleTheme()} title="تغيير الوضع">
                             <i data-lucide="moon" id="theme-icon-moon"></i>
                             <i data-lucide="sun" id="theme-icon-sun" style={{ display: 'none' }}></i>
                         </button>
 
                         <div id="auth-section" className="auth-section">
-                            <button className="btn btn-primary" id="login-btn" onClick={() => window.authManager?.signInWithGoogle()} data-i18n="nav.signIn">
+                            <button className="btn btn-primary" id="login-btn" aria-label="Sign in with Google" onClick={() => window.authManager?.signInWithGoogle()} data-i18n="nav.signIn">
                                 <i data-lucide="log-in"></i> Sign In
                             </button>
                         </div>
 
-                        <button className="btn btn-primary" id="nav-create-btn" onClick={() => window.app?.handleCreateButtonClick()} data-i18n="nav.create">Create CV</button>
+                        <button className="btn btn-primary" id="nav-create-btn" aria-label="Create new CV" onClick={() => window.app?.handleCreateButtonClick()} data-i18n="nav.create">Create CV</button>
                     </div>
                 </div>
             </nav>
@@ -74,7 +84,7 @@ export default function Home() {
                             <h1 data-i18n="hero.title">أنشئ سيرة ذاتية احترافية في دقائق</h1>
                             <p className="subtitle" data-i18n="hero.subtitle">Fast, Easy, and Free. Create a resume that gets you hired.</p>
                             <div className="hero-actions">
-                                <button className="btn btn-primary btn-lg" onClick={() => window.app?.router?.navigate('builder')} data-i18n="hero.cta">
+                                <button className="btn btn-primary btn-lg" aria-label="Start building your CV now" onClick={() => window.app?.router?.navigate('builder')} data-i18n="hero.cta">
                                     Start Now - It's Free
                                 </button>
                             </div>
@@ -130,7 +140,7 @@ export default function Home() {
                                 <p data-i18n="dashboard.subtitle">Manage your resumes</p>
                             </div>
                             <div className="dashboard-actions">
-                                <button className="btn btn-primary btn-lg" onClick={() => window.app?.createNewCV()}>
+                                <button className="btn btn-primary btn-lg" aria-label="Create new CV" onClick={() => window.app?.createNewCV()}>
                                     <i data-lucide="plus"></i> <span data-i18n="dashboard.createNew">Create New CV</span>
                                 </button>
                             </div>
@@ -142,10 +152,10 @@ export default function Home() {
                                 <span data-i18n="dashboard.backupInfo">احفظ نسخة احتياطية من سيرتك الذاتية على جهازك</span>
                             </div>
                             <div className="backup-actions">
-                                <button className="btn btn-outline" onClick={() => window.app?.importCV()}>
+                                <button className="btn btn-outline" aria-label="Import CV from file" onClick={() => window.app?.importCV()}>
                                     <i data-lucide="upload"></i> <span data-i18n="dashboard.import">استيراد ملف</span>
                                 </button>
-                                <button className="btn btn-outline" onClick={() => window.app?.exportAllCVs()}>
+                                <button className="btn btn-outline" aria-label="Export all CVs" onClick={() => window.app?.exportAllCVs()}>
                                     <i data-lucide="download"></i> <span data-i18n="dashboard.exportAll">تصدير الكل</span>
                                 </button>
                             </div>
@@ -176,21 +186,21 @@ export default function Home() {
                             <div className="editor-forms" id="editor-forms"></div>
 
                             <div className="editor-footer">
-                                <button className="btn btn-outline" id="prev-step" onClick={() => window.app?.builder?.prevStep()} data-i18n="builder.back">Back</button>
-                                <button className="btn btn-primary" id="next-step" onClick={() => window.app?.builder?.nextStep()} data-i18n="builder.next">Next</button>
+                                <button className="btn btn-outline" id="prev-step" aria-label="Previous step" onClick={() => window.app?.builder?.prevStep()} data-i18n="builder.back">Back</button>
+                                <button className="btn btn-primary" id="next-step" aria-label="Next step" onClick={() => window.app?.builder?.nextStep()} data-i18n="builder.next">Next</button>
                             </div>
                         </aside>
 
                         <main className="preview-area">
                             <div className="preview-toolbar">
-                                <select id="template-select" onChange={(e) => window.app?.builder?.setTemplate(e.target.value)}>
+                                <select id="template-select" aria-label="Choose CV template" onChange={(e) => window.app?.builder?.setTemplate(e.target.value)}>
                                     <option value="modern" data-i18n="builder.templates.modern">Modern Professional</option>
                                     <option value="minimal" data-i18n="builder.templates.minimal">Minimalist Clean</option>
                                     <option value="creative" data-i18n="builder.templates.creative">Creative Designer</option>
                                     <option value="executive" data-i18n="builder.templates.executive">Corporate Formal</option>
                                     <option value="technical" data-i18n="builder.templates.technical">Elegant Premium</option>
                                 </select>
-                                <button className="btn btn-success" onClick={() => window.app?.pdf?.download()}>
+                                <button className="btn btn-success" aria-label="Download CV as PDF" onClick={() => window.app?.pdf?.download()}>
                                     <i data-lucide="download"></i> <span data-i18n="builder.download">Download PDF</span>
                                 </button>
                             </div>

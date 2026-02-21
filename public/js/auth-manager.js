@@ -6,8 +6,8 @@ class AuthManager {
     constructor() {
         // IMPORTANT: The user must set these in Vercel Environment Variables
         // For local development, they can be set here if not using a bundler
-        this.supabaseUrl = window.NEXT_PUBLIC_SUPABASE_URL || 'https://vyhctjmnuvcfdzvtsiyt.supabase.co';
-        this.supabaseKey = window.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_CPfDtTTvYJN9YRAgXYI0EQ_RqyEQ6uN';
+        this.supabaseUrl = window.NEXT_PUBLIC_SUPABASE_URL || '';
+        this.supabaseKey = window.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
         this.supabase = null;
         this.user = null;
