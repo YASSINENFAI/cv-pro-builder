@@ -122,7 +122,8 @@ class AIAssistant {
             });
 
             if (!response.ok) {
-                throw new Error('API request failed');
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.error || 'API request failed');
             }
 
             const data = await response.json();

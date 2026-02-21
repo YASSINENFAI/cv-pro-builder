@@ -217,10 +217,10 @@ const app = {
                             <button class="btn btn-outline" onclick="app.duplicateCV('${cv.id}')">
                                 <i data-lucide="copy"></i> ${t('dashboard.duplicate')}
                             </button>
-                            <button class="btn btn-outline" onclick="app.downloadCV('${cv.id}')" title="PDF">
+                            <button class="btn btn-outline" onclick="app.downloadCV('${cv.id}')" title="${t('dashboard.download')}">
                                 <i data-lucide="file-text"></i>
                             </button>
-                            <button class="btn btn-outline" onclick="app.exportCV('${cv.id}')" title="حفظ كملف JSON">
+                            <button class="btn btn-outline" onclick="app.exportCV('${cv.id}')" title="${t('dashboard.export')}">
                                 <i data-lucide="save"></i>
                             </button>
                             <button class="btn btn-outline" onclick="app.deleteCV('${cv.id}')" style="color: #ef4444;">
@@ -305,6 +305,8 @@ const app = {
         const cv = window.cvManager.get(cvId);
         if (!cv) return;
 
+        const t = window.i18n.t.bind(window.i18n);
+
         // إنشاء نافذة التأكيد
         const modal = document.createElement('div');
         modal.className = 'confirm-modal';
@@ -314,13 +316,13 @@ const app = {
                 <div class="confirm-modal-icon">
                     <i data-lucide="alert-triangle"></i>
                 </div>
-                <h3>هل أنت متأكد؟</h3>
-                <p>سيتم حذف السيرة الذاتية "<strong>${cv.name}</strong>" نهائياً.</p>
-                <p style="color: #ef4444; font-size: 0.85rem;">⚠️ لا يمكن التراجع عن هذا الإجراء!</p>
+                <h3>${t('dashboard.confirmDelete')}</h3>
+                <p>${t('dashboard.confirmDeleteDesc', { name: cv.name })}</p>
+                <p style="color: #ef4444; font-size: 0.85rem;">${t('dashboard.confirmDeleteWarning')}</p>
                 <div class="confirm-modal-actions">
-                    <button class="btn btn-outline" id="cancel-delete">إلغاء</button>
+                    <button class="btn btn-outline" id="cancel-delete">${t('dashboard.cancel')}</button>
                     <button class="btn btn-danger" id="confirm-delete">
-                        <i data-lucide="trash-2"></i> نعم، احذف
+                        <i data-lucide="trash-2"></i> ${t('dashboard.yesDelete')}
                     </button>
                 </div>
             </div>
@@ -343,7 +345,7 @@ const app = {
             modal.classList.remove('active');
             setTimeout(() => modal.remove(), 300);
             this.renderDashboard();
-            this.showToast('تم حذف السيرة الذاتية بنجاح! 🗑️', 'success');
+            this.showToast(t('dashboard.deleteSuccess'), 'success');
         };
 
         // إغلاق بالضغط على الخلفية
@@ -372,14 +374,14 @@ const app = {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
 
-        this.showToast('تم تصدير الملف بنجاح! ✅', 'success');
+        this.showToast(window.i18n.t('dashboard.exportSuccess'), 'success');
     },
 
     // تصدير جميع السير الذاتية
     exportAllCVs() {
         const allCVs = window.cvManager.getAll();
         if (allCVs.length === 0) {
-            this.showToast('لا توجد سير ذاتية للتصدير', 'error');
+            this.showToast(window.i18n.t('dashboard.noCVExport'), 'error');
             return;
         }
 
@@ -395,7 +397,7 @@ const app = {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
 
-        this.showToast(`تم تصدير ${allCVs.length} سيرة ذاتية بنجاح!`, 'success');
+        this.showToast(window.i18n.t('dashboard.multiExportSuccess', { count: allCVs.length }), 'success');
     },
 
     // استيراد سيرة ذاتية من ملف JSON
@@ -418,26 +420,26 @@ const app = {
                         // Import multiple CVs
                         data.forEach(cv => {
                             cv.id = 'cv_' + Date.now() + Math.floor(Math.random() * 1000);
-                            cv.name = cv.name + ' (مستورد)';
+                            cv.name = cv.name + window.i18n.t('dashboard.importedSuffix');
                             window.cvManager.cvs.unshift(cv);
                         });
                         window.cvManager.saveToStorage();
-                        this.showToast(`تم استيراد ${data.length} سيرة ذاتية بنجاح!`, 'success');
+                        this.showToast(window.i18n.t('dashboard.multiImportSuccess', { count: data.length }), 'success');
                     } else if (data.id && data.data) {
                         // Import single CV
                         data.id = 'cv_' + Date.now() + Math.floor(Math.random() * 1000);
-                        data.name = data.name + ' (مستورد)';
+                        data.name = data.name + window.i18n.t('dashboard.importedSuffix');
                         window.cvManager.cvs.unshift(data);
                         window.cvManager.saveToStorage();
-                        this.showToast('تم استيراد السيرة الذاتية بنجاح!', 'success');
+                        this.showToast(window.i18n.t('dashboard.importSuccess'), 'success');
                     } else {
-                        this.showToast('ملف غير صالح!', 'error');
+                        this.showToast(window.i18n.t('dashboard.importError'), 'error');
                     }
 
                     this.renderDashboard();
                 } catch (err) {
                     console.error(err);
-                    this.showToast('خطأ في قراءة الملف!', 'error');
+                    this.showToast(window.i18n.t('dashboard.importReadError'), 'error');
                 }
             };
             reader.readAsText(file);
@@ -465,10 +467,20 @@ const app = {
     }
 };
 
-// Start App when DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
-    app.init();
-});
-
 // Expose to window for inline onclick handlers
 window.app = app;
+
+// Start App when scripts are loaded
+function initializeApp() {
+    if (window.store && window.i18n && window.Builder) {
+        app.init();
+    } else {
+        setTimeout(initializeApp, 100);
+    }
+}
+
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    initializeApp();
+} else {
+    document.addEventListener('DOMContentLoaded', initializeApp);
+}

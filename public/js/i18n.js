@@ -4,7 +4,12 @@ const translations = {
             home: "Home",
             create: "Create CV",
             signIn: "Sign In",
-            lang: "العربية"
+            lang: "العربية",
+            theme: "Theme",
+            colorBlue: "Blue",
+            colorEmerald: "Emerald",
+            colorPurple: "Purple",
+            colorRose: "Rose"
         },
         tips: {
             fullName: "Enter your full legal name as it appears on official documents.",
@@ -52,8 +57,14 @@ const translations = {
             photo: "Profile Photo",
             summary: "Professional Summary",
             addExperience: "Add Experience",
+            addEducation: "Add Education",
             generateAI: "✨ Improve with AI",
-            photoUploaded: "Photo Uploaded"
+            photoUploaded: "Photo Uploaded",
+            school: "University / School",
+            degree: "Degree / Certificate",
+            date: "Date (e.g. 2020 - 2024)",
+            skillsPlaceholder: "JavaScript, Python, Design...",
+            skillsLabel: "Comma separated list"
         },
         features: {
             fast: { title: "Fast & Easy", desc: "Fill in the blanks and get a professional resume instantly." },
@@ -84,9 +95,32 @@ const translations = {
             duplicate: "Duplicate",
             download: "Download",
             delete: "Delete",
-            confirmDelete: "Delete this CV?",
+            confirmDelete: "Are you sure?",
+            confirmDeleteDesc: "The resume \"<strong>{name}</strong>\" will be permanently deleted.",
+            confirmDeleteWarning: "⚠️ This action cannot be undone!",
+            cancel: "Cancel",
+            yesDelete: "Yes, Delete",
+            deleteSuccess: "Resume deleted successfully! 🗑️",
             noCV: "No CVs yet",
-            createFirst: "Create your first resume now"
+            createFirst: "Create your first resume now",
+            backupInfo: "Save a backup copy of your resume to your computer",
+            import: "Import File",
+            exportAll: "Export All",
+            export: "Export JSON",
+            exportSuccess: "File exported successfully! ✅",
+            importSuccess: "Resume imported successfully!",
+            importError: "Invalid file!",
+            importReadError: "Error reading file!",
+            noCVExport: "No CVs to export",
+            multiExportSuccess: "{count} Resumes exported successfully!",
+            multiImportSuccess: "{count} Resumes imported successfully!",
+            importedSuffix: " (Imported)"
+        },
+        howItWorks: {
+            title: "How to design your CV?",
+            step1: { title: "Choose Template", desc: "A variety of professional templates for all fields." },
+            step2: { title: "Enter Data", desc: "Fill in the fields easily. We handle the formatting automatically." },
+            step3: { title: "Download File", desc: "Instant export to high-quality PDF ready to send." }
         },
         ai: {
             title: "AI Suggestion",
@@ -104,7 +138,12 @@ const translations = {
             create: "ابدأ التصميم",
             dashboard: "ملفاتي",
             signIn: "تسجيل الدخول",
-            lang: "English"
+            lang: "English",
+            theme: "اللون",
+            colorBlue: "أزرق",
+            colorEmerald: "أخضر",
+            colorPurple: "بنفسجي",
+            colorRose: "وردي"
         },
         tips: {
             fullName: "أدخل اسمك الكامل كما يظهر في الوثائق الرسمية.",
@@ -154,8 +193,14 @@ const translations = {
             summary: "نبذة مهنية مختصرة",
             address: "العنوان (المدينة، الدولة)",
             addExperience: "+ إضافة خبرة عمل جديدة",
-            generateAI: "✨ صياغة احترافية بالذكاء الاصطناعي",
-            photoUploaded: "تم رفع الصورة بنجاح"
+            addEducation: "+ إضافة مؤهل علمي جديد",
+            generateAI: "✨ صيغة احترافية (AI)",
+            photoUploaded: "تم رفع الصورة بنجاح",
+            school: "الجامعة / المدرسة",
+            degree: "الدرجة العلمية / الشهادة",
+            date: "التاريخ (مثلاً 2020 - 2024)",
+            skillsPlaceholder: "جاوا سكريبت، بايثون، تصميم...",
+            skillsLabel: "قائمة مهارات (مفصولة بفاصلة)"
         },
         features: {
             fast: { title: "سهولة وسرعة فائقة", desc: "واجهة سهلة الاستخدام تتيح لك بناء سيرتك الذاتية خطوة بخطوة دون تعقيد." },
@@ -186,9 +231,32 @@ const translations = {
             duplicate: "إنشاء نسخة مطابقة",
             download: "تحميل PDF",
             delete: "حذف نهائي",
-            confirmDelete: "هل أنت متأكد من رغبتك في حذف هذه السيرة الذاتية؟ لا يمكن التراجع عن هذا الإجراء.",
+            confirmDelete: "هل أنت متأكد؟",
+            confirmDeleteDesc: "سيتم حذف السيرة الذاتية \"<strong>{name}</strong>\" نهائياً.",
+            confirmDeleteWarning: "⚠️ لا يمكن التراجع عن هذا الإجراء!",
+            cancel: "إلغاء",
+            yesDelete: "نعم، احذف",
+            deleteSuccess: "تم حذف السيرة الذاتية بنجاح! 🗑️",
             noCV: "لا توجد سير ذاتية محفوظة",
-            createFirst: "ابدأ رحلتك المهنية بإنشاء سيرتك الذاتية الأولى الآن"
+            createFirst: "ابدأ رحلتك المهنية بإنشاء سيرتك الذاتية الأولى الآن",
+            backupInfo: "احفظ نسخة احتياطية من سيرتك الذاتية على جهازك",
+            import: "استيراد ملف",
+            exportAll: "تصدير الكل",
+            export: "تصدير JSON",
+            exportSuccess: "تم تصدير الملف بنجاح! ✅",
+            importSuccess: "تم استيراد السيرة الذاتية بنجاح!",
+            importError: "ملف غير صالح!",
+            importReadError: "خطأ في قراءة الملف!",
+            noCVExport: "لا توجد سير ذاتية للتصدير",
+            multiExportSuccess: "تم تصدير {count} سيرة ذاتية بنجاح!",
+            multiImportSuccess: "تم استيراد {count} سيرة ذاتية بنجاح!",
+            importedSuffix: " (مستورد)"
+        },
+        howItWorks: {
+            title: "كيف تصمم سيرتك الذاتية؟",
+            step1: { title: "اختر القالب", desc: "مجموعة متنوعة من القوالب الاحترافية تناسب جميع المجالات." },
+            step2: { title: "أدخل بياناتك", desc: "املأ الخانات بسهولة. نحن نهتم بالتنسيق تلقائياً." },
+            step3: { title: "حمل الملف", desc: "تصدير فوري بجودة عالية PDF جاهز للإرسال." }
         },
         ai: {
             title: "اقتراح الذكاء الاصطناعي",
@@ -204,9 +272,7 @@ const translations = {
 
 class I18n {
     constructor() {
-        // Detect browser language automatically
         const browserLang = navigator.language || navigator.userLanguage || 'en';
-        // Default to Arabic if browser is Arabic, otherwise English
         this.lang = browserLang.startsWith('ar') ? 'ar' : 'en';
     }
 
@@ -217,19 +283,40 @@ class I18n {
         this.updateDOM();
     }
 
-    t(key) {
+    t(key, params = {}) {
         const keys = key.split('.');
         let value = translations[this.lang];
         for (const k of keys) {
             value = value?.[k];
         }
-        return value || key;
+
+        let result = value || key;
+
+        // Replace {param} with values from params object
+        Object.keys(params).forEach(p => {
+            result = result.replace(`{${p}}`, params[p]);
+        });
+
+        return result;
     }
 
     updateDOM() {
+        // Text content
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.dataset.i18n;
             el.textContent = this.t(key);
+        });
+
+        // Placeholders
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.dataset.i18nPlaceholder;
+            el.placeholder = this.t(key);
+        });
+
+        // Tooltips / Titles
+        document.querySelectorAll('[data-i18n-title]').forEach(el => {
+            const key = el.dataset.i18nTitle;
+            el.title = this.t(key);
         });
     }
 }

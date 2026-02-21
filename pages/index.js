@@ -42,11 +42,12 @@ export default function Home() {
                             <i data-lucide="globe"></i>
                             <span id="current-lang" data-i18n="nav.lang">العربية</span>
                         </button>
-                        <div className="theme-selector" title="اختر اللون">
-                            <span className="theme-dot blue active" onClick={() => window.app?.setColorTheme('blue')} title="أزرق"></span>
-                            <span className="theme-dot emerald" onClick={() => window.app?.setColorTheme('emerald')} title="أخضر"></span>
-                            <span className="theme-dot purple" onClick={() => window.app?.setColorTheme('purple')} title="بنفسجي"></span>
-                            <span className="theme-dot rose" onClick={() => window.app?.setColorTheme('rose')} title="وردي"></span>
+                        <div className="theme-selector" data-i18n-title="nav.theme">
+                            <span className="theme-label" data-i18n="nav.theme">Color</span>
+                            <span className="theme-dot blue active" onClick={() => window.app?.setColorTheme('blue')} data-i18n-title="nav.colorBlue"></span>
+                            <span className="theme-dot emerald" onClick={() => window.app?.setColorTheme('emerald')} data-i18n-title="nav.colorEmerald"></span>
+                            <span className="theme-dot purple" onClick={() => window.app?.setColorTheme('purple')} data-i18n-title="nav.colorPurple"></span>
+                            <span className="theme-dot rose" onClick={() => window.app?.setColorTheme('rose')} data-i18n-title="nav.colorRose"></span>
                         </div>
                         <button className="btn btn-ghost theme-toggle" id="theme-toggle" onClick={() => window.app?.toggleTheme()} title="تغيير الوضع">
                             <i data-lucide="moon" id="theme-icon-moon"></i>
@@ -99,22 +100,22 @@ export default function Home() {
                     </div>
 
                     <div className="container" style={{ padding: '6rem 0', textAlign: 'center' }}>
-                        <h2 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '3rem', color: '#1e293b' }}>كيف تصمم سيرتك الذاتية؟</h2>
+                        <h2 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '3rem', color: '#1e293b' }} data-i18n="howItWorks.title">كيف تصمم سيرتك الذاتية؟</h2>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem' }}>
                             <div className="step-card">
                                 <div style={{ fontSize: '4rem', fontWeight: 900, color: '#e2e8f0', marginBottom: '1rem' }}>1</div>
-                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }}>اختر القالب</h3>
-                                <p style={{ color: '#64748b' }}>مجموعة متنوعة من القوالب الاحترافية تناسب جميع المجالات.</p>
+                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }} data-i18n="howItWorks.step1.title">اختر القالب</h3>
+                                <p style={{ color: '#64748b' }} data-i18n="howItWorks.step1.desc">مجموعة متنوعة من القوالب الاحترافية تناسب جميع المجالات.</p>
                             </div>
                             <div className="step-card">
                                 <div style={{ fontSize: '4rem', fontWeight: 900, color: '#e2e8f0', marginBottom: '1rem' }}>2</div>
-                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }}>أدخل بياناتك</h3>
-                                <p style={{ color: '#64748b' }}>املأ الخانات بسهولة. نحن نهتم بالتنسيق تلقائياً.</p>
+                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }} data-i18n="howItWorks.step2.title">أدخل بياناتك</h3>
+                                <p style={{ color: '#64748b' }} data-i18n="howItWorks.step2.desc">املأ الخانات بسهولة. نحن نهتم بالتنسيق تلقائياً.</p>
                             </div>
                             <div className="step-card">
                                 <div style={{ fontSize: '4rem', fontWeight: 900, color: '#e2e8f0', marginBottom: '1rem' }}>3</div>
-                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }}>حمل الملف</h3>
-                                <p style={{ color: '#64748b' }}>تصدير فوري بجودة عالية PDF جاهز للإرسال.</p>
+                                <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }} data-i18n="howItWorks.step3.title">حمل الملف</h3>
+                                <p style={{ color: '#64748b' }} data-i18n="howItWorks.step3.desc">تصدير فوري بجودة عالية PDF جاهز للإرسال.</p>
                             </div>
                         </div>
                     </div>
@@ -138,14 +139,14 @@ export default function Home() {
                         <div className="backup-toolbar">
                             <div className="backup-info">
                                 <i data-lucide="hard-drive"></i>
-                                <span>احفظ نسخة احتياطية من سيرتك الذاتية على جهازك</span>
+                                <span data-i18n="dashboard.backupInfo">احفظ نسخة احتياطية من سيرتك الذاتية على جهازك</span>
                             </div>
                             <div className="backup-actions">
                                 <button className="btn btn-outline" onClick={() => window.app?.importCV()}>
-                                    <i data-lucide="upload"></i> استيراد ملف
+                                    <i data-lucide="upload"></i> <span data-i18n="dashboard.import">استيراد ملف</span>
                                 </button>
                                 <button className="btn btn-outline" onClick={() => window.app?.exportAllCVs()}>
-                                    <i data-lucide="download"></i> تصدير الكل
+                                    <i data-lucide="download"></i> <span data-i18n="dashboard.exportAll">تصدير الكل</span>
                                 </button>
                             </div>
                         </div>

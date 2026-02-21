@@ -237,17 +237,17 @@ class Builder {
         const renderItem = (edu, index) => `
             <div class="repeater-item">
                 <div class="repeater-header">
-                     <span>${edu.school || 'University'}</span>
+                     <span>${edu.school || t('form.school')}</span>
                     <button class="btn-icon" onclick="window.app.builder.removeItem('education', ${index})"><i data-lucide="trash-2"></i></button>
                 </div>
                 <div class="form-group">
-                    <input type="text" class="form-input" placeholder="University / School" value="${edu.school}" oninput="window.app.builder.updateItem('education', ${index}, 'school', this.value)">
+                    <input type="text" class="form-input" placeholder="${t('form.school')}" value="${edu.school}" oninput="window.app.builder.updateItem('education', ${index}, 'school', this.value)">
                 </div>
                 <div class="form-group">
-                    <input type="text" class="form-input" placeholder="Degree / Certificate" value="${edu.degree}" oninput="window.app.builder.updateItem('education', ${index}, 'degree', this.value)">
+                    <input type="text" class="form-input" placeholder="${t('form.degree')}" value="${edu.degree}" oninput="window.app.builder.updateItem('education', ${index}, 'degree', this.value)">
                 </div>
                 <div class="form-group">
-                    <input type="text" class="form-input" placeholder="2016 - 2020" value="${edu.date}" oninput="window.app.builder.updateItem('education', ${index}, 'date', this.value)">
+                    <input type="text" class="form-input" placeholder="${t('form.date')}" value="${edu.date}" oninput="window.app.builder.updateItem('education', ${index}, 'date', this.value)">
                 </div>
             </div>
         `;
@@ -265,7 +265,7 @@ class Builder {
                     ${s.education.map((edu, i) => renderItem(edu, i)).join('')}
                 </div>
                 <button class="btn btn-outline btn-full" onclick="window.app.builder.addItem('education')">
-                    <i data-lucide="plus"></i> Add Education
+                    <i data-lucide="plus"></i> ${t('form.addEducation')}
                 </button>
             </div>
         `;
@@ -285,13 +285,13 @@ class Builder {
                     </span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Comma separated list</label>
+                    <label class="form-label">${t('form.skillsLabel')}</label>
                     <div class="textarea-wrapper">
                         <textarea class="form-input" rows="4" 
                             id="field-skills" 
                             data-ai-field="skills" 
                             data-ai-section="skills"
-                            placeholder="JavaScript, Python, Design..." 
+                            placeholder="${t('form.skillsPlaceholder')}" 
                             oninput="window.store.updateResume('skills', this.value.split(',').map(s=>s.trim()).filter(Boolean)); window.aiAssistant?.updateButtonState('skills', this.value)">${s.skills.join(', ')}</textarea>
                         <button class="ai-btn" id="ai-btn-skills"
                             onclick="window.aiAssistant?.requestSuggestion('skills', 'skills')" 
