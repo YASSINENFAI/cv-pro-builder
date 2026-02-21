@@ -35,7 +35,7 @@ export default function Home() {
                     </a>
 
                     <div className="nav-actions">
-                        <button className="btn btn-ghost" onClick={() => window.app?.router?.navigate('dashboard')}>
+                        <button className="btn btn-ghost" id="nav-dashboard-btn" style={{ display: 'none' }} onClick={() => window.app?.router?.navigate('dashboard')}>
                             <i data-lucide="folder"></i> <span data-i18n="nav.dashboard">My CVs</span>
                         </button>
                         <button className="btn btn-ghost" id="lang-toggle" onClick={() => window.app?.toggleLanguage()}>

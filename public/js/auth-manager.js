@@ -74,11 +74,11 @@ class AuthManager {
     updateUI() {
         const authSection = document.getElementById('auth-section');
         const navCreateBtn = document.getElementById('nav-create-btn');
+        const navDashboardBtn = document.getElementById('nav-dashboard-btn');
 
         if (!authSection) return;
 
         if (this.user) {
-            // User is logged in
             authSection.innerHTML = `
                 <div class="user-profile">
                     <img src="${this.user.user_metadata.avatar_url || 'https://via.placeholder.com/32'}" class="user-avatar" title="${this.user.email}">
@@ -88,11 +88,13 @@ class AuthManager {
                 </div>
             `;
             if (navCreateBtn) {
-                navCreateBtn.innerHTML = `<i data-lucide="plus"></i> ${window.i18n.t('nav.create')}`;
+                navCreateBtn.innerHTML = `<i data-lucide="plus"></i> ${window.i18n?.t('nav.create') || 'Create CV'}`;
                 navCreateBtn.onclick = () => window.app.createNewCV();
             }
+            if (navDashboardBtn) {
+                navDashboardBtn.style.display = '';
+            }
         } else {
-            // Not logged in
             authSection.innerHTML = `
                 <button class="btn btn-ghost" id="login-btn" onclick="window.authManager.signInWithGoogle()">
                     <i data-lucide="log-in"></i> <span data-i18n="nav.signIn">Sign In</span>
@@ -101,6 +103,9 @@ class AuthManager {
             if (navCreateBtn) {
                 navCreateBtn.innerHTML = `<i data-lucide="log-in"></i> Sign In & Create`;
                 navCreateBtn.onclick = () => this.signInWithGoogle();
+            }
+            if (navDashboardBtn) {
+                navDashboardBtn.style.display = 'none';
             }
         }
 
