@@ -477,6 +477,30 @@ button {
     line-height: 1.6;
 }
 
+.feature-tooltip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--font-xs);
+    color: var(--primary);
+    cursor: help;
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background: var(--primary-icon-bg);
+    border-radius: var(--radius-full);
+    transition: all 0.2s ease;
+}
+
+.feature-tooltip:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.feature-tooltip i {
+    width: 14px;
+    height: 14px;
+}
+
 /* Builder Layout */
 .builder-layout {
     display: flex;
@@ -500,6 +524,30 @@ button {
 .editor-header {
     padding: var(--spacing-md);
     border-bottom: 1px solid var(--border);
+}
+
+.step-indicator {
+    font-size: var(--font-sm);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 var(--spacing-md) var(--spacing-md);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: width 0.3s ease;
 }
 
 .cv-title-edit {
@@ -616,8 +664,16 @@ textarea:focus {
     border-radius: var(--radius-md);
     margin-bottom: 1rem;
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 0.5rem;
 }
 
 .preview-toolbar select {
@@ -1055,6 +1111,44 @@ textarea:focus {
 .empty-state {
     text-align: center;
     padding: 4rem 2rem;
+}
+
+.empty-state.onboarding {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.onboarding-illustration {
+    margin-bottom: 2rem;
+}
+
+.onboarding-illustration svg {
+    width: 200px;
+    height: 150px;
+}
+
+.onboarding-features {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.onboarding-feature {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--primary-icon-bg);
+    border-radius: var(--radius-full);
+    font-size: var(--font-sm);
+    color: var(--primary);
+}
+
+.onboarding-feature i {
+    width: 16px;
+    height: 16px;
 }
 
 .empty-state i {

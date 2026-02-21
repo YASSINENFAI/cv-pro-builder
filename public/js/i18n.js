@@ -71,7 +71,7 @@ const translations = {
         },
         features: {
             fast: { title: "Fast & Easy", desc: "Fill in the blanks and get a professional resume instantly." },
-            ats: { title: "ATS Friendly", desc: "Designs optimized for Applicant Tracking Systems." },
+            ats: { title: "ATS Friendly", desc: "Designs optimized for Applicant Tracking Systems.", tooltip: "What is ATS?" },
             pdf: { title: "Free PDF", desc: "Download high-quality PDF. No hidden fees." }
         },
         builder: {
@@ -83,6 +83,8 @@ const translations = {
             next: "Next",
             finish: "Finish",
             download: "Download PDF",
+            share: "Share",
+            template: "Template:",
             templates: {
                 modern: "Modern Professional",
                 minimal: "Minimalist Clean",
@@ -107,6 +109,11 @@ const translations = {
             deleteSuccess: "Resume deleted successfully! 🗑️",
             noCV: "No CVs yet",
             createFirst: "Create your first resume now",
+            welcomeTitle: "Welcome to CV Pro!",
+            welcomeDesc: "Create your first professional resume in minutes. It's free!",
+            onboardFast: "Fast & Easy",
+            onboardAI: "AI-Powered",
+            onboardPDF: "Free PDF",
             backupInfo: "Save a backup copy of your resume to your computer",
             import: "Import File",
             exportAll: "Export All",
@@ -119,6 +126,11 @@ const translations = {
             multiExportSuccess: "{count} Resumes exported successfully!",
             multiImportSuccess: "{count} Resumes imported successfully!",
             importedSuffix: " (Imported)"
+        },
+        share: {
+            needName: "Please enter your name first",
+            copied: "Copied to clipboard!",
+            error: "Could not copy"
         },
         howItWorks: {
             title: "How to design your CV?",
@@ -211,7 +223,7 @@ const translations = {
         },
         features: {
             fast: { title: "سهولة وسرعة فائقة", desc: "واجهة سهلة الاستخدام تتيح لك بناء سيرتك الذاتية خطوة بخطوة دون تعقيد." },
-            ats: { title: "مقبولة لدى الشركات", desc: "تصاميم مدروسة لتجتاز أنظمة الفرز الآلي (ATS) وتصل ليد مسؤول التوظيف." },
+            ats: { title: "مقبولة لدى الشركات", desc: "تصاميم مدروسة لتجتاز أنظمة الفرز الآلي (ATS) وتصل ليد مسؤول التوظيف.", tooltip: "ما هو ATS؟" },
             pdf: { title: "تحميل PDF عالي الجودة", desc: "احصل على ملف PDF جاهز للطباعة والنشر فور انتهائك من التصميم." }
         },
         builder: {
@@ -223,6 +235,8 @@ const translations = {
             next: "التالي: القسم القادم",
             finish: "إنهاء وتصدير",
             download: "تحميل الملف (PDF)",
+            share: "مشاركة",
+            template: "القالب:",
             templates: {
                 modern: "النمط الاحترافي الحديث",
                 minimal: "النمط البسيط (Minimal)",
@@ -246,6 +260,11 @@ const translations = {
             yesDelete: "نعم، احذف",
             deleteSuccess: "تم حذف السيرة الذاتية بنجاح! 🗑️",
             noCV: "لا توجد سير ذاتية محفوظة",
+            welcomeTitle: "مرحباً بك في CV Pro!",
+            welcomeDesc: "أنشئ سيرة ذاتية احترافية في دقائق. مجاناً!",
+            onboardFast: "سريع وسهل",
+            onboardAI: "مدعوم بالذكاء الاصطناعي",
+            onboardPDF: "PDF مجاني",
             createFirst: "ابدأ رحلتك المهنية بإنشاء سيرتك الذاتية الأولى الآن",
             backupInfo: "احفظ نسخة احتياطية من سيرتك الذاتية على جهازك",
             import: "استيراد ملف",
@@ -259,6 +278,11 @@ const translations = {
             multiExportSuccess: "تم تصدير {count} سيرة ذاتية بنجاح!",
             multiImportSuccess: "تم استيراد {count} سيرة ذاتية بنجاح!",
             importedSuffix: " (مستورد)"
+        },
+        share: {
+            needName: "الرجاء إدخال اسمك أولاً",
+            copied: "تم النسخ إلى الحافظة!",
+            error: "تعذر النسخ"
         },
         howItWorks: {
             title: "كيف تصمم سيرتك الذاتية؟",

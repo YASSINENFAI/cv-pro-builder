@@ -100,6 +100,9 @@ export default function Home() {
                                     <i data-lucide="check-circle"></i>
                                     <h3 data-i18n="features.ats.title">ATS Friendly</h3>
                                     <p data-i18n="features.ats.desc">Designs optimized for Applicant Tracking Systems.</p>
+                                    <span className="feature-tooltip" title="Applicant Tracking Systems - Systems used by companies to screen resumes automatically">
+                                        <i data-lucide="info"></i> <span data-i18n="features.ats.tooltip">What is ATS?</span>
+                                    </span>
                                 </div>
                                 <div className="feature-card">
                                     <i data-lucide="download"></i>
@@ -182,6 +185,9 @@ export default function Home() {
                                     </span>
                                     <span data-i18n="builder.step">Step</span> <span id="current-step">1</span>/5
                                 </div>
+                                <div className="progress-bar">
+                                    <div className="progress-fill" id="progress-fill" style={{ width: '20%' }}></div>
+                                </div>
                             </div>
 
                             <div className="editor-forms" id="editor-forms"></div>
@@ -219,9 +225,14 @@ export default function Home() {
                                         </button>
                                     </div>
                                 </div>
-                                <button className="btn btn-success" aria-label="Download CV as PDF" onClick={() => window.app?.pdf?.download()}>
-                                    <i data-lucide="download"></i> <span data-i18n="builder.download">Download PDF</span>
-                                </button>
+                                <div className="toolbar-actions">
+                                    <button className="btn btn-outline" aria-label="Share CV" onClick={() => window.app?.shareCV()}>
+                                        <i data-lucide="share-2"></i> <span data-i18n="builder.share">Share</span>
+                                    </button>
+                                    <button className="btn btn-success" aria-label="Download CV as PDF" onClick={() => window.app?.pdf?.download()}>
+                                        <i data-lucide="download"></i> <span data-i18n="builder.download">Download PDF</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <div className="resume-paper" id="resume-preview"></div>

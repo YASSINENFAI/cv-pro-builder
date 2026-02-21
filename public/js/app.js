@@ -175,10 +175,34 @@ const app = {
 
         if (cvs.length === 0) {
             container.innerHTML = `
-                <div class="empty-state">
-                    <i data-lucide="file-text"></i>
-                    <h3>${t('dashboard.noCV')}</h3>
-                    <p>${t('dashboard.createFirst')}</p>
+                <div class="empty-state onboarding">
+                    <div class="onboarding-illustration">
+                        <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="20" width="160" height="110" rx="8" fill="var(--primary-icon-bg)" stroke="var(--primary)" stroke-width="2"/>
+                            <rect x="35" y="40" width="80" height="8" rx="2" fill="var(--primary)"/>
+                            <rect x="35" y="55" width="130" height="6" rx="2" fill="var(--border)"/>
+                            <rect x="35" y="68" width="100" height="6" rx="2" fill="var(--border)"/>
+                            <rect x="35" y="81" width="120" height="6" rx="2" fill="var(--border)"/>
+                            <circle cx="145" cy="100" r="20" fill="var(--primary)"/>
+                            <path d="M138 100L143 105L152 96" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>${t('dashboard.welcomeTitle') || 'Welcome to CV Pro!'}</h3>
+                    <p>${t('dashboard.welcomeDesc') || 'Create your first professional resume in minutes. It\'s free!'}</p>
+                    <div class="onboarding-features">
+                        <div class="onboarding-feature">
+                            <i data-lucide="zap"></i>
+                            <span>${t('dashboard.onboardFast') || 'Fast & Easy'}</span>
+                        </div>
+                        <div class="onboarding-feature">
+                            <i data-lucide="sparkles"></i>
+                            <span>${t('dashboard.onboardAI') || 'AI-Powered'}</span>
+                        </div>
+                        <div class="onboarding-feature">
+                            <i data-lucide="download"></i>
+                            <span>${t('dashboard.onboardPDF') || 'Free PDF'}</span>
+                        </div>
+                    </div>
                     <button class="btn btn-primary btn-lg" onclick="app.createNewCV()">
                         <i data-lucide="plus"></i> ${t('dashboard.createNew')}
                     </button>
@@ -404,6 +428,35 @@ const app = {
         URL.revokeObjectURL(url);
 
         this.showToast(window.i18n.t('dashboard.multiExportSuccess', { count: allCVs.length }), 'success');
+    },
+
+    // مشاركة السيرة الذاتية
+    shareCV() {
+        const resume = window.store?.state?.resume;
+        const title = window.store?.state?.title || 'My CV';
+        
+        if (!resume?.fullName) {
+            this.showToast(window.i18n.t('share.needName') || 'Please enter your name first', 'error');
+            return;
+        }
+
+        const shareText = window.store?.state?.lang === 'ar' 
+            ? `تقدم لوظيفة مع سيرة ذاتية احترافية!\n\n👤 ${resume.fullName}\n💼 ${resume.jobTitle || ''}\n\nصُنع بـ CV Pro Builder`
+            : `Apply for jobs with a professional resume!\n\n👤 ${resume.fullName}\n💼 ${resume.jobTitle || ''}\n\nCreated with CV Pro Builder`;
+
+        if (navigator.share) {
+            navigator.share({
+                title: title,
+                text: shareText,
+                url: window.location.href
+            }).catch(() => {});
+        } else {
+            navigator.clipboard?.writeText(shareText).then(() => {
+                this.showToast(window.i18n.t('share.copied') || 'Copied to clipboard!', 'success');
+            }).catch(() => {
+                this.showToast(window.i18n.t('share.error') || 'Could not copy', 'error');
+            });
+        }
     },
 
     // استيراد سيرة ذاتية من ملف JSON

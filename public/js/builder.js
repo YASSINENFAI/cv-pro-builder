@@ -56,6 +56,13 @@ class Builder {
         const currentEl = document.getElementById('current-step');
         if (currentEl) currentEl.textContent = this.currentStep;
 
+        // Update progress bar
+        const progressFill = document.getElementById('progress-fill');
+        if (progressFill) {
+            const progress = (this.currentStep / this.totalSteps) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
         // Disable/Enable buttons
         document.getElementById('prev-step').disabled = this.currentStep === 1;
 
