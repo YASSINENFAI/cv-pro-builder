@@ -211,6 +211,11 @@ export default function Home() {
                 </section>
             </main>
 
+            {/* AI Coach Floating Button */}
+            <button className="ai-coach-fab" id="ai-coach-fab" aria-label="Open AI Career Coach" onClick={() => window.aiCoach?.toggle()}>
+                <i data-lucide="bot"></i>
+            </button>
+
             {/* External Scripts */}
             <Script src="https://unpkg.com/lucide@latest" strategy="afterInteractive" />
             <Script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" strategy="lazyOnload" />
@@ -226,6 +231,7 @@ export default function Home() {
                     <Script src="/js/builder.js" strategy="afterInteractive" />
                     <Script src="/js/templates.js" strategy="afterInteractive" />
                     <Script src="/js/ai-assistant.js" strategy="afterInteractive" />
+                    <Script src="/js/ai-coach.js" strategy="afterInteractive" />
                     <Script src="/js/auth-manager.js" strategy="afterInteractive" />
                     <Script src="/js/app.js" strategy="afterInteractive" />
                 </>
